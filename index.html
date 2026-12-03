@@ -46,6 +46,171 @@
         radial-gradient(ellipse 75% 50% at 15% 10%, rgba(72, 187, 155, 0.16), transparent 60%),
         linear-gradient(165deg, #071913 0%, #0f3224 45%, #174632 78%, #102a1f 100%);
       color: var(--cream);
+      transition: background 0.9s ease;
+    }
+
+    /* Phase 2: <= 5 minutes (Amber / Orange Tension) */
+    body.phase-warn5 {
+      background:
+        radial-gradient(ellipse 85% 50% at 50% 0%, rgba(255, 166, 0, 0.34), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 85% 15%, rgba(255, 94, 58, 0.24), transparent 60%),
+        linear-gradient(165deg, #1f1407 0%, #3b2109 45%, #2b180b 78%, #1a0f07 100%);
+    }
+
+    /* Phase 3: <= 3 minutes (Critical Crimson Emergency) */
+    body.phase-warn3 {
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(255, 36, 56, 0.42), transparent 68%),
+        radial-gradient(ellipse 75% 45% at 20% 80%, rgba(210, 18, 36, 0.32), transparent 60%),
+        linear-gradient(165deg, #210408 0%, #450710 46%, #2c050a 80%, #140205 100%);
+    }
+
+    /* Phase 4: Exploded Aftermath */
+    body.phase-exploded {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 40%, rgba(255, 90, 20, 0.25), transparent 65%),
+        linear-gradient(180deg, #0d0505 0%, #1c0806 55%, #090303 100%);
+    }
+
+    /* Screen Shake during Explosion */
+    body.exploding-shake .stage,
+    body.exploding-shake .fairy-lights,
+    body.exploding-shake .snow-ground {
+      animation: megaShake 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes megaShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-18px, -12px) rotate(-1.8deg); }
+      20% { transform: translate(16px, 14px) rotate(1.6deg); }
+      30% { transform: translate(-16px, 10px) rotate(-1.4deg); }
+      40% { transform: translate(14px, -14px) rotate(1.3deg); }
+      50% { transform: translate(-12px, 12px) rotate(-1deg); }
+      60% { transform: translate(10px, -8px) rotate(0.8deg); }
+      75% { transform: translate(-6px, 6px) rotate(-0.5deg); }
+      88% { transform: translate(4px, -4px) rotate(0.3deg); }
+    }
+
+    /* Tension Vignette & Hazard Edges */
+    .danger-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    body.phase-warn5 .danger-vignette {
+      opacity: 1;
+      box-shadow: inset 0 0 110px 26px rgba(255, 145, 0, 0.45);
+      animation: warn5Pulse 2.2s ease-in-out infinite;
+    }
+    body.phase-warn3 .danger-vignette {
+      opacity: 1;
+      box-shadow: inset 0 0 140px 44px rgba(255, 24, 48, 0.72);
+      animation: warn3Siren 0.95s ease-in-out infinite;
+    }
+    body.phase-exploded .danger-vignette {
+      opacity: 1;
+      box-shadow: inset 0 0 160px 55px rgba(255, 68, 0, 0.45);
+      animation: none;
+    }
+    @keyframes warn5Pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes warn3Siren {
+      0%, 100% { opacity: 0.45; box-shadow: inset 0 0 120px 32px rgba(255, 24, 48, 0.58); }
+      50% { opacity: 1; box-shadow: inset 0 0 170px 60px rgba(255, 36, 56, 0.88); }
+    }
+
+    /* Emergency Hazard Bars for <= 3 minutes */
+    .hazard-strip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 12px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff1e38,
+        #ff1e38 18px,
+        #ffd000 18px,
+        #ffd000 36px
+      );
+      background-size: 51px 100%;
+    }
+    .hazard-strip.top { top: 0; }
+    .hazard-strip.bottom { bottom: 0; }
+    body.phase-warn3 .hazard-strip {
+      opacity: 0.95;
+      animation: hazardScroll 0.8s linear infinite;
+    }
+    @keyframes hazardScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 51px 0; }
+    }
+
+    /* White-Hot Explosion Flash */
+    .explosion-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: radial-gradient(circle, #ffffff 0%, #fff3b0 40%, #ff5400 80%, #9d0208 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .explosion-flash.blast {
+      animation: flashBoom 1.15s ease-out forwards;
+    }
+    @keyframes flashBoom {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      35% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+
+    /* Milestone Alert Banner */
+    .phase-alert-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate(-50%, -140%);
+      z-index: 55;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: clamp(1rem, 2.2vw, 1.28rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .phase-alert-banner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+    .phase-alert-banner.warn5 {
+      background: linear-gradient(135deg, #ff9f1c, #e85d04);
+      color: #fffdf7;
+      border: 3px solid #ffe07d;
+    }
+    .phase-alert-banner.warn3 {
+      background: linear-gradient(135deg, #ff1e38, #9d0208);
+      color: #fffdf7;
+      border: 3px solid #ffd000;
+      animation: bannerFlash 0.6s ease-in-out infinite alternate;
+    }
+    @keyframes bannerFlash {
+      0% { box-shadow: 0 0 18px rgba(255, 30, 56, 0.7); }
+      100% { box-shadow: 0 0 42px rgba(255, 208, 0, 0.95); }
     }
 
     /* Animated Aurora Ribbons */
@@ -81,9 +246,10 @@
       100% { transform: translateX(4%) translateY(5%) rotate(2deg) scale(1.06); }
     }
 
-    /* Fullscreen Snow & Confetti Canvases */
+    /* Fullscreen Snow, Confetti & Explosion Canvases */
     #snow-canvas,
-    #confetti-canvas {
+    #confetti-canvas,
+    #explosion-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -92,6 +258,7 @@
     }
     #snow-canvas { z-index: 1; }
     #confetti-canvas { z-index: 40; }
+    #explosion-canvas { z-index: 62; }
 
     /* Festive Top Fairy Lights */
     .fairy-lights {
@@ -141,6 +308,22 @@
     .bulb.green { background: #5ef2a8; box-shadow: 0 0 14px 4px rgba(94, 242, 168, 0.7); animation-delay: 1.2s; }
     .bulb.cream { background: #fff4d2; box-shadow: 0 0 14px 4px rgba(255, 244, 210, 0.75); animation-delay: 1.8s; }
 
+    /* Fairy lights turn into flashing red/gold emergency sirens at <= 3 mins */
+    body.phase-warn3 .bulb {
+      background: #ff2438 !important;
+      box-shadow: 0 0 18px 6px rgba(255, 36, 56, 0.9) !important;
+      animation: sirenBlink 0.55s ease-in-out infinite !important;
+    }
+    body.phase-warn3 .bulb:nth-child(even) {
+      background: #ffd000 !important;
+      box-shadow: 0 0 18px 6px rgba(255, 208, 0, 0.9) !important;
+      animation-delay: 0.27s !important;
+    }
+    @keyframes sirenBlink {
+      0%, 100% { opacity: 1; transform: scale(1.15); }
+      50% { opacity: 0.2; transform: scale(0.82); }
+    }
+
     @keyframes twinkle {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.9); }
@@ -151,7 +334,7 @@
       position: fixed;
       top: 18px;
       right: 18px;
-      z-index: 30;
+      z-index: 75;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -203,9 +386,192 @@
       min-height: 100vh;
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 58px 20px 36px;
+      gap: 14px;
+      padding: 56px 20px 28px;
+    }
+
+    /* ========================
+       PERSISTENT COUNTDOWN HUD
+       ======================== */
+    .countdown-hud {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 22px;
+      padding: 12px 22px 13px;
+      background: linear-gradient(135deg, rgba(11, 36, 27, 0.92), rgba(20, 61, 44, 0.92));
+      border: 3px solid var(--gold-main);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 22px rgba(244, 196, 48, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.45s ease;
+    }
+    .countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 9px;
+    }
+    .countdown-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+    .countdown-icon {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .countdown-label-main {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+    .countdown-label-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: rgba(255, 250, 240, 0.84);
+      margin-top: 1px;
+    }
+    .countdown-digits {
+      font-size: clamp(2rem, 4.4vw, 2.75rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #fffdf7;
+      padding: 6px 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 2px solid rgba(255, 224, 125, 0.45);
+      text-shadow: 0 2px 10px rgba(244, 196, 48, 0.45);
+      transition: transform 0.16s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .countdown-digits.tick-pop {
+      transform: scale(1.09);
+    }
+    .countdown-bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .countdown-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #43e97b 0%, #f4c430 100%);
+      transition: width 0.35s linear, background 0.45s ease;
+    }
+
+    /* HUD <= 5 minutes (Amber Warning) */
+    body.phase-warn5 .countdown-hud {
+      background: linear-gradient(135deg, rgba(84, 38, 6, 0.95), rgba(145, 58, 8, 0.94));
+      border-color: #ffba08;
+      box-shadow: 0 12px 34px rgba(255, 136, 0, 0.42), 0 0 0 4px rgba(255, 186, 8, 0.25);
+      animation: hudWarn5Glow 1.6s ease-in-out infinite;
+    }
+    @keyframes hudWarn5Glow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(255, 136, 0, 0.35), 0 0 0 3px rgba(255, 186, 8, 0.22); }
+      50% { box-shadow: 0 14px 40px rgba(255, 136, 0, 0.72), 0 0 0 6px rgba(255, 186, 8, 0.42); }
+    }
+    body.phase-warn5 .countdown-label-main {
+      color: #ffe07d;
+    }
+    body.phase-warn5 .countdown-digits {
+      color: #ffe07d;
+      background: rgba(52, 18, 0, 0.65);
+      border-color: #ffba08;
+      text-shadow: 0 0 16px rgba(255, 186, 8, 0.8);
+    }
+    body.phase-warn5 .countdown-bar-fill {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffba08,
+        #ffba08 12px,
+        #f48c06 12px,
+        #f48c06 24px
+      );
+      background-size: 34px 100%;
+      animation: barSlide 0.9s linear infinite;
+    }
+    @keyframes barSlide {
+      0% { background-position: 0 0; }
+      100% { background-position: 34px 0; }
+    }
+
+    /* HUD <= 3 minutes (Critical Red Siren) */
+    body.phase-warn3 .countdown-hud {
+      background: linear-gradient(135deg, rgba(128, 7, 18, 0.97), rgba(186, 12, 28, 0.96));
+      border-color: #ffd000;
+      transform: scale(1.03);
+      box-shadow: 0 14px 44px rgba(255, 24, 48, 0.72), 0 0 0 5px rgba(255, 36, 56, 0.45);
+      animation: hudWarn3Alarm 0.85s ease-in-out infinite;
+    }
+    @keyframes hudWarn3Alarm {
+      0%, 100% { box-shadow: 0 12px 36px rgba(255, 24, 48, 0.55), 0 0 0 4px rgba(255, 208, 0, 0.3); }
+      50% { box-shadow: 0 16px 52px rgba(255, 24, 48, 0.95), 0 0 0 8px rgba(255, 36, 56, 0.65); }
+    }
+    body.phase-warn3 .countdown-icon {
+      animation: sirenSpin 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes sirenSpin {
+      0% { transform: scale(1) rotate(-14deg); }
+      100% { transform: scale(1.22) rotate(14deg); }
+    }
+    body.phase-warn3 .countdown-label-main {
+      color: #ffd000;
+    }
+    body.phase-warn3 .countdown-digits {
+      color: #ffffff;
+      background: #660708;
+      border-color: #ffd000;
+      text-shadow: 0 0 22px rgba(255, 208, 0, 0.95);
+    }
+    body.phase-warn3 .countdown-bar-fill {
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff1e38,
+        #ff1e38 12px,
+        #ffd000 12px,
+        #ffd000 24px
+      );
+      background-size: 34px 100%;
+      animation: barSlide 0.45s linear infinite;
+    }
+
+    /* Final 10 seconds overload tremor */
+    body.phase-final10 .countdown-hud,
+    body.phase-final10 .festive-card {
+      animation: overloadTremor 0.22s linear infinite;
+    }
+    @keyframes overloadTremor {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+      100% { transform: translate(1px, 1px); }
+    }
+
+    /* Card Border Reaction for <= 5m and <= 3m */
+    body.phase-warn5 .festive-card {
+      border-color: #ff9f1c;
+      box-shadow:
+        var(--shadow-deep),
+        0 0 0 6px rgba(232, 93, 4, 0.92),
+        0 0 42px rgba(255, 159, 28, 0.45);
+    }
+    body.phase-warn3 .festive-card {
+      border-color: #ffd000;
+      box-shadow:
+        var(--shadow-deep),
+        0 0 0 7px rgba(255, 24, 48, 0.96),
+        0 0 58px rgba(255, 24, 48, 0.72);
     }
 
     /* Screen Switching */
@@ -907,6 +1273,118 @@
     }
 
     /* ========================
+       EXPLOSION LOCKOUT OVERLAY
+       ======================== */
+    .explosion-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 72, 0, 0.32) 0%, rgba(35, 8, 6, 0.92) 55%, rgba(10, 3, 3, 0.97) 100%);
+      backdrop-filter: blur(5px);
+    }
+    .explosion-overlay.active {
+      display: flex;
+      animation: overlayFadeIn 0.55s ease forwards;
+    }
+    @keyframes overlayFadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .explosion-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      padding: 42px 34px 36px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 102, 0, 0.25), transparent 60%),
+        linear-gradient(165deg, #240a08 0%, #140504 100%);
+      border: 4px solid #ff4d00;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.8),
+        0 0 0 6px rgba(255, 30, 56, 0.45),
+        0 0 65px rgba(255, 77, 0, 0.5);
+      text-align: center;
+      color: #fff6ed;
+      overflow: hidden;
+      animation: blastCardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes blastCardIn {
+      0% { opacity: 0; transform: scale(1.28) rotate(-2deg); }
+      60% { opacity: 1; transform: scale(0.96) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .explosion-cracks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+    .explosion-emoji {
+      font-size: 5.5rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 28px rgba(255, 120, 0, 0.9));
+      animation: boomPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes boomPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .explosion-title {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: #ffd000;
+      text-shadow: 0 4px 20px rgba(255, 68, 0, 0.95);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .explosion-desc {
+      font-size: clamp(1.08rem, 2.3vw, 1.32rem);
+      font-weight: 700;
+      color: #ffd8c2;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+    .explosion-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 30, 56, 0.25);
+      border: 2px solid #ff3b4e;
+      color: #ffccd2;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 26px;
+    }
+    .explosion-teacher-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 224, 125, 0.45);
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffe8a3;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .explosion-teacher-reset:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* ========================
        TEACHER ADMIN MODAL
        ======================== */
     .modal-backdrop {
@@ -914,11 +1392,65 @@
       inset: 0;
       background: rgba(5, 18, 12, 0.72);
       backdrop-filter: blur(6px);
-      z-index: 50;
+      z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+    }
+    .modal-section-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--green-forest);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .timer-test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed rgba(182, 131, 30, 0.3);
+    }
+    .t-ctrl-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #d4bc91;
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .t-ctrl-btn:hover { background: #fdf0d5; }
+    .t-ctrl-btn:active { transform: scale(0.97); }
+    .t-ctrl-btn.primary {
+      background: var(--green-forest);
+      color: var(--gold-bright);
+      border-color: var(--green-mid);
+    }
+    .t-ctrl-btn.warn {
+      background: #fff3d6;
+      border-color: #f48c06;
+      color: #9c4a00;
+      font-size: 0.8rem;
+    }
+    .t-ctrl-btn.danger {
+      background: #ffe3e6;
+      border-color: #e63946;
+      color: #9d0208;
+      font-size: 0.8rem;
     }
     .modal-backdrop.open {
       display: flex;
@@ -1033,10 +1565,31 @@
 
     @media (max-height: 860px) {
       .stage {
-        padding: 46px 16px 20px;
+        padding: 40px 16px 16px;
+        gap: 10px;
+      }
+      .countdown-hud {
+        padding: 9px 18px 10px;
+        border-radius: 18px;
+      }
+      .countdown-top {
+        margin-bottom: 6px;
+      }
+      .countdown-digits {
+        font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+        padding: 4px 12px;
+      }
+      .countdown-label-main {
+        font-size: 0.95rem;
+      }
+      .countdown-label-sub {
+        font-size: 0.78rem;
+      }
+      .countdown-bar-track {
+        height: 8px;
       }
       .festive-card {
-        padding: 22px 28px 20px;
+        padding: 18px 26px 16px;
       }
       .status-pill {
         padding: 4px 14px;
@@ -1147,9 +1700,19 @@
   <!-- Aurora Background -->
   <div class="aurora" aria-hidden="true"></div>
 
-  <!-- Snowfall & Confetti Canvases -->
+  <!-- Tension Vignette, Emergency Hazard Bars & Explosion Flash -->
+  <div class="danger-vignette" aria-hidden="true"></div>
+  <div class="hazard-strip top" aria-hidden="true"></div>
+  <div class="hazard-strip bottom" aria-hidden="true"></div>
+  <div class="explosion-flash" id="explosion-flash" aria-hidden="true"></div>
+
+  <!-- Milestone Alert Banner (5 min / 3 min) -->
+  <div class="phase-alert-banner" id="phase-alert-banner" role="alert" aria-live="assertive"></div>
+
+  <!-- Snowfall, Confetti & Explosion Canvases -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="explosion-canvas" aria-hidden="true"></canvas>
 
   <!-- Twinkling Christmas Lights -->
   <div class="fairy-lights" aria-hidden="true" id="fairy-lights"></div>
@@ -1176,6 +1739,23 @@
 
   <!-- Main Stage -->
   <main class="stage">
+    <!-- ==================== PERSISTENT 20-MIN COUNTDOWN HUD ==================== -->
+    <div id="countdown-hud" class="countdown-hud" role="timer" aria-live="off">
+      <div class="countdown-top">
+        <div class="countdown-meta">
+          <span class="countdown-icon" id="countdown-icon" aria-hidden="true">⏳</span>
+          <div>
+            <div class="countdown-label-main" id="countdown-label-main">雪橇救援限時倒數</div>
+            <div class="countdown-label-sub" id="countdown-label-sub">極光護盾穩定中・抽獎期間倒數持續進行</div>
+          </div>
+        </div>
+        <div class="countdown-digits" id="countdown-digits">20:00</div>
+      </div>
+      <div class="countdown-bar-track" aria-hidden="true">
+        <div class="countdown-bar-fill" id="countdown-bar-fill"></div>
+      </div>
+    </div>
+
     <!-- ==================== SCREEN 1: PASSWORD LOCK ==================== -->
     <section id="screen-lock" class="screen active" aria-labelledby="lock-title">
       <div class="festive-card" id="lock-card">
@@ -1290,14 +1870,47 @@
     </section>
   </main>
 
-  <!-- Teacher Prize Pool Modal -->
+  <!-- Full-Screen Explosion / Time's Up Lockout Overlay -->
+  <div id="explosion-overlay" class="explosion-overlay" role="dialog" aria-modal="true" aria-labelledby="explosion-title">
+    <div class="explosion-card">
+      <svg class="explosion-cracks" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M300,200 L180,95 L90,120 L15,35 M300,200 L420,105 L530,60 L590,15 M300,200 L465,245 L580,320 M300,200 L215,310 L110,385 M300,200 L315,70 L280,5" stroke="#ff7b00" stroke-width="2.5" fill="none" />
+      </svg>
+      <div class="explosion-emoji" aria-hidden="true">💥</div>
+      <h2 id="explosion-title" class="explosion-title">BOOM！時間到！</h2>
+      <p class="explosion-desc">
+        20 分鐘限時已歸零，北極雪橇防盜系統已自毀引爆！<br />
+        本次聖誕解謎抽獎活動正式結束！
+      </p>
+      <div class="explosion-lock-pill">🔒 抽獎通道已關閉・無法再解鎖或開啟禮物盒</div>
+      <div>
+        <button type="button" id="explosion-reset-btn" class="explosion-teacher-reset">
+          ⚙️ 老師重新啟動（重設 20:00 倒數）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Admin Modal -->
   <div id="teacher-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="modal-title">⚙️ 老師獎池管理面板</h2>
+        <h2 id="modal-title">⚙️ 老師活動控制面板</h2>
         <button type="button" class="modal-close" id="modal-close" aria-label="關閉">✕</button>
       </div>
 
+      <div class="modal-section-title">⏱️ 限時 20 分鐘倒數控制</div>
+      <div class="timer-control-grid">
+        <button type="button" class="t-ctrl-btn primary" id="timer-toggle-btn">⏸️ 暫停倒數</button>
+        <button type="button" class="t-ctrl-btn" id="timer-reset-btn">🔄 重設 20:00 並復原</button>
+      </div>
+      <div class="timer-test-grid">
+        <button type="button" class="t-ctrl-btn warn" id="test-5m-btn">⚠️ 試看 5分警戒</button>
+        <button type="button" class="t-ctrl-btn danger" id="test-3m-btn">🚨 試看 3分危急</button>
+        <button type="button" class="t-ctrl-btn danger" id="test-boom-btn">💥 試看 5秒爆炸</button>
+      </div>
+
+      <div class="modal-section-title">🎁 獎池模式與剩餘名額</div>
       <div class="mode-switch">
         <button type="button" class="mode-btn" id="mode-limited">📦 限量名額模式（1/1/1/2）</button>
         <button type="button" class="mode-btn" id="mode-weighted">♾️ 無限加權模式（全班輪抽）</button>
@@ -1321,6 +1934,10 @@
          ===================================================== */
       const CORRECT_PIN = "3469";
       const STORAGE_KEY = "christmas_sleigh_lottery_v1";
+      const TIMER_STORAGE_KEY = "christmas_sleigh_timer_v1";
+      const TOTAL_TIME_MS = 20 * 60 * 1000; // 20 minutes
+      const WARN5_MS = 5 * 60 * 1000;       // 5 minutes
+      const WARN3_MS = 3 * 60 * 1000;       // 3 minutes
 
       const PRIZE_DEFINITIONS = [
         {
@@ -1364,10 +1981,49 @@
       const TOTAL_INITIAL_SLOTS = PRIZE_DEFINITIONS.reduce((sum, p) => sum + p.count, 0);
 
       let state = loadState();
+      let timerState = loadTimerState();
       let soundEnabled = true;
       let isOpeningGift = false;
       let hasDrawnThisTurn = false;
       let currentScreen = "lock";
+      let unboxTimeoutId = null;
+      let currentTimerPhase = "normal"; // normal | warn5 | warn3 | exploded
+      let lastRenderedWholeSec = null;
+      let alertBannerTimeoutId = null;
+
+      function loadTimerState() {
+        const now = Date.now();
+        try {
+          const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p.remainingMs === "number") {
+              let rem = p.remainingMs;
+              if (p.running && typeof p.lastTickAt === "number") {
+                rem = Math.max(0, rem - Math.max(0, now - p.lastTickAt));
+              }
+              return {
+                remainingMs: Math.min(TOTAL_TIME_MS, Math.max(0, rem)),
+                running: rem > 0 ? Boolean(p.running) : false,
+                lastTickAt: now,
+                exploded: rem <= 0 || Boolean(p.exploded)
+              };
+            }
+          }
+        } catch (_) {}
+        return {
+          remainingMs: TOTAL_TIME_MS,
+          running: true,
+          lastTickAt: now,
+          exploded: false
+        };
+      }
+
+      function saveTimerState() {
+        try {
+          localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(timerState));
+        } catch (_) {}
+      }
 
       function createFreshCounts() {
         const counts = {};
@@ -1504,6 +2160,79 @@
         playTone(420, 0.08, 0.1, "sine", 0.09);
       }
 
+      function playWarn5Alert() {
+        // Distinct amber double-warning chime
+        playTone(587.33, 0.00, 0.18, "triangle", 0.19);
+        playTone(440.00, 0.20, 0.22, "triangle", 0.19);
+        playTone(587.33, 0.46, 0.18, "triangle", 0.19);
+        playTone(440.00, 0.66, 0.28, "triangle", 0.19);
+      }
+
+      function playWarn3Siren() {
+        // Urgent high-low emergency siren
+        const siren = [
+          [880, 0.00, 0.18],
+          [622, 0.18, 0.18],
+          [880, 0.36, 0.18],
+          [622, 0.54, 0.18],
+          [987, 0.72, 0.24],
+          [622, 0.96, 0.26]
+        ];
+        siren.forEach(([f, t, d]) => playTone(f, t, d, "sawtooth", 0.14));
+      }
+
+      function playCountdownTick(sec) {
+        const freq = sec <= 3 ? 1120 : 880;
+        playTone(freq, 0, 0.09, "square", 0.09);
+      }
+
+      function playExplosionSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // 1. Filtered noise blast (boom + roar)
+        const bufferSize = Math.floor(ctx.sampleRate * 1.9);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.35);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(95, now + 1.6);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.65, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.85);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+
+        // 2. Sub-bass shockwave pitch drop
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = "sine";
+        sub.frequency.setValueAtTime(140, now);
+        sub.frequency.exponentialRampToValueAtTime(24, now + 1.15);
+        subGain.gain.setValueAtTime(0.55, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(now);
+        sub.stop(now + 1.35);
+
+        // 3. Secondary debris crackles
+        playTone(190, 0.14, 0.16, "sawtooth", 0.14);
+        playTone(120, 0.32, 0.22, "sawtooth", 0.12);
+      }
+
       /* =====================================================
          3. FAIRY LIGHTS GENERATOR
          ===================================================== */
@@ -1533,6 +2262,8 @@
         snowCanvas.height = window.innerHeight;
         confettiCanvas.width = window.innerWidth;
         confettiCanvas.height = window.innerHeight;
+        explosionCanvas.width = window.innerWidth;
+        explosionCanvas.height = window.innerHeight;
         buildFairyLights();
       }
 
@@ -1551,12 +2282,31 @@
 
       function animateSnow() {
         snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-        for (const f of snowflakes) {
-          f.y += f.speedY;
-          f.swayPhase += 0.012;
-          f.x += Math.sin(f.swayPhase) * f.swayAmp;
 
-          if (f.y > snowCanvas.height + 10) {
+        let speedMult = 1.0;
+        let windX = 0;
+        if (currentTimerPhase === "warn5") {
+          speedMult = 1.7;
+          windX = 0.5;
+        } else if (currentTimerPhase === "warn3") {
+          speedMult = 2.85;
+          windX = 1.8;
+        } else if (currentTimerPhase === "exploded") {
+          speedMult = 0.55;
+          windX = 0.2;
+        }
+
+        for (const f of snowflakes) {
+          f.y += (currentTimerPhase === "exploded" ? -f.speedY * speedMult : f.speedY * speedMult);
+          f.swayPhase += currentTimerPhase === "warn3" ? 0.032 : 0.012;
+          f.x += Math.sin(f.swayPhase) * f.swayAmp + windX;
+
+          if (currentTimerPhase === "exploded") {
+            if (f.y < -10) {
+              f.y = snowCanvas.height + 10;
+              f.x = Math.random() * snowCanvas.width;
+            }
+          } else if (f.y > snowCanvas.height + 10) {
             f.y = -10;
             f.x = Math.random() * snowCanvas.width;
           }
@@ -1565,7 +2315,13 @@
 
           snowCtx.beginPath();
           snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          snowCtx.fillStyle = `rgba(255, 252, 244, ${f.opacity})`;
+          if (currentTimerPhase === "exploded") {
+            snowCtx.fillStyle = `rgba(255, 130, 40, ${f.opacity * 0.85})`;
+          } else if (currentTimerPhase === "warn3") {
+            snowCtx.fillStyle = `rgba(255, 224, 215, ${Math.min(0.95, f.opacity + 0.15)})`;
+          } else {
+            snowCtx.fillStyle = `rgba(255, 252, 244, ${f.opacity})`;
+          }
           snowCtx.fill();
         }
         requestAnimationFrame(animateSnow);
@@ -1644,6 +2400,149 @@
         }
       }
 
+      /* =====================================================
+         5B. FULL-SCREEN EXPLOSION CANVAS ENGINE
+         ===================================================== */
+      const explosionCanvas = document.getElementById("explosion-canvas");
+      const explosionCtx = explosionCanvas.getContext("2d");
+      let blastParticles = [];
+      let shockwaves = [];
+      let smokeClouds = [];
+      let explosionAnimating = false;
+
+      function launchExplosionVisuals() {
+        const cx = explosionCanvas.width / 2;
+        const cy = explosionCanvas.height / 2;
+        blastParticles = [];
+        shockwaves = [
+          { x: cx, y: cy, r: 10, maxR: Math.max(cx, cy) * 1.6, color: "#ffffff", lineWidth: 26, alpha: 1, speed: 34 },
+          { x: cx, y: cy, r: 5, maxR: Math.max(cx, cy) * 1.4, color: "#ffd000", lineWidth: 20, alpha: 0.95, speed: 24 },
+          { x: cx, y: cy, r: 5, maxR: Math.max(cx, cy) * 1.25, color: "#ff3800", lineWidth: 16, alpha: 0.9, speed: 16 }
+        ];
+
+        const fireColors = ["#ffffff", "#fff3b0", "#ffd000", "#ff8800", "#ff3b00", "#d00000", "#3a1c1a"];
+        for (let i = 0; i < 230; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 24 + 4;
+          const isDebris = i > 175;
+          blastParticles.push({
+            x: cx + (Math.random() - 0.5) * 40,
+            y: cy + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isDebris ? 4 : 0),
+            size: isDebris ? Math.random() * 12 + 5 : Math.random() * 14 + 4,
+            color: isDebris ? (Math.random() > 0.4 ? "#2b1210" : "#ff6d00") : fireColors[Math.floor(Math.random() * 6)],
+            drag: isDebris ? 0.96 : 0.94,
+            gravity: isDebris ? 0.45 : 0.14,
+            alpha: 1,
+            decay: isDebris ? 0.011 : 0.016 + Math.random() * 0.012,
+            isDebris,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.35
+          });
+        }
+
+        smokeClouds = [];
+        for (let i = 0; i < 36; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 1.5;
+          smokeClouds.push({
+            x: cx + (Math.random() - 0.5) * 70,
+            y: cy + (Math.random() - 0.5) * 70,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            r: Math.random() * 38 + 22,
+            grow: Math.random() * 1.9 + 0.9,
+            alpha: 0.65,
+            decay: 0.008 + Math.random() * 0.005
+          });
+        }
+
+        if (!explosionAnimating) {
+          explosionAnimating = true;
+          requestAnimationFrame(animateExplosion);
+        }
+      }
+
+      function clearExplosionCanvas() {
+        blastParticles = [];
+        shockwaves = [];
+        smokeClouds = [];
+        explosionAnimating = false;
+        explosionCtx.clearRect(0, 0, explosionCanvas.width, explosionCanvas.height);
+      }
+
+      function animateExplosion() {
+        explosionCtx.clearRect(0, 0, explosionCanvas.width, explosionCanvas.height);
+
+        // Smoke clouds
+        smokeClouds = smokeClouds.filter(s => s.alpha > 0.01);
+        for (const s of smokeClouds) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.97;
+          s.vy *= 0.97;
+          s.r += s.grow;
+          s.alpha -= s.decay;
+
+          explosionCtx.save();
+          explosionCtx.beginPath();
+          explosionCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          explosionCtx.fillStyle = `rgba(34, 16, 14, ${Math.max(0, s.alpha)})`;
+          explosionCtx.fill();
+          explosionCtx.restore();
+        }
+
+        // Shockwave rings
+        shockwaves = shockwaves.filter(w => w.alpha > 0.02 && w.r < w.maxR);
+        for (const w of shockwaves) {
+          w.r += w.speed;
+          w.speed *= 0.96;
+          w.alpha -= 0.026;
+          w.lineWidth = Math.max(1, w.lineWidth * 0.95);
+
+          explosionCtx.save();
+          explosionCtx.beginPath();
+          explosionCtx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+          explosionCtx.strokeStyle = w.color;
+          explosionCtx.globalAlpha = Math.max(0, w.alpha);
+          explosionCtx.lineWidth = w.lineWidth;
+          explosionCtx.stroke();
+          explosionCtx.restore();
+        }
+
+        // Fire & debris particles
+        blastParticles = blastParticles.filter(p => p.alpha > 0.02);
+        for (const p of blastParticles) {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.rot += p.rotSpeed;
+
+          explosionCtx.save();
+          explosionCtx.globalAlpha = Math.max(0, p.alpha);
+          explosionCtx.translate(p.x, p.y);
+          explosionCtx.rotate(p.rot);
+          explosionCtx.fillStyle = p.color;
+          if (p.isDebris) {
+            explosionCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            explosionCtx.beginPath();
+            explosionCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            explosionCtx.fill();
+          }
+          explosionCtx.restore();
+        }
+
+        if (blastParticles.length > 0 || shockwaves.length > 0 || smokeClouds.length > 0) {
+          requestAnimationFrame(animateExplosion);
+        } else {
+          explosionAnimating = false;
+        }
+      }
+
       window.addEventListener("resize", resizeCanvases);
       resizeCanvases();
       initSnow();
@@ -1686,6 +2585,226 @@
       const modeWeightedBtn = document.getElementById("mode-weighted");
       const poolList = document.getElementById("pool-list");
 
+      // Countdown & Explosion DOM
+      const countdownIcon = document.getElementById("countdown-icon");
+      const countdownLabelMain = document.getElementById("countdown-label-main");
+      const countdownLabelSub = document.getElementById("countdown-label-sub");
+      const countdownDigits = document.getElementById("countdown-digits");
+      const countdownBarFill = document.getElementById("countdown-bar-fill");
+      const phaseAlertBanner = document.getElementById("phase-alert-banner");
+      const explosionFlash = document.getElementById("explosion-flash");
+      const explosionOverlay = document.getElementById("explosion-overlay");
+      const explosionResetBtn = document.getElementById("explosion-reset-btn");
+
+      const timerToggleBtn = document.getElementById("timer-toggle-btn");
+      const timerResetBtn = document.getElementById("timer-reset-btn");
+      const test5mBtn = document.getElementById("test-5m-btn");
+      const test3mBtn = document.getElementById("test-3m-btn");
+      const testBoomBtn = document.getElementById("test-boom-btn");
+
+      /* =====================================================
+         6B. 20-MINUTE COUNTDOWN, 5m/3m PHASES & EXPLOSION
+         ===================================================== */
+      function formatTimeMs(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function showPhaseBanner(text, variantClass, durationMs = 4600) {
+        if (alertBannerTimeoutId) clearTimeout(alertBannerTimeoutId);
+        phaseAlertBanner.className = `phase-alert-banner ${variantClass}`;
+        phaseAlertBanner.textContent = text;
+        void phaseAlertBanner.offsetWidth;
+        phaseAlertBanner.classList.add("show");
+        alertBannerTimeoutId = setTimeout(() => {
+          phaseAlertBanner.classList.remove("show");
+        }, durationMs);
+      }
+
+      function applyTimerPhase(newPhase, announce = false) {
+        const prevPhase = currentTimerPhase;
+        currentTimerPhase = newPhase;
+
+        document.body.classList.remove("phase-warn5", "phase-warn3", "phase-exploded");
+        if (newPhase === "warn5") {
+          document.body.classList.add("phase-warn5");
+          countdownIcon.textContent = "⚠️";
+          countdownLabelMain.textContent = "警戒模式・剩下不到 5 分鐘！";
+          countdownLabelSub.textContent = "北極雪橇極光護盾減弱中，請加緊解謎搶抽大獎！";
+          if (announce && prevPhase !== "warn5") {
+            playWarn5Alert();
+            showPhaseBanner("⚠️ 注意！剩下最後 5 分鐘！請加快解謎速度！", "warn5", 4800);
+          }
+        } else if (newPhase === "warn3") {
+          document.body.classList.add("phase-warn3");
+          countdownIcon.textContent = "🚨";
+          countdownLabelMain.textContent = "緊急警報！最後 3 分鐘倒數！";
+          countdownLabelSub.textContent = "雪橇引擎即將過載引爆！時間歸零將立即關閉抽獎！";
+          if (announce && prevPhase !== "warn3") {
+            playWarn3Siren();
+            showPhaseBanner("🚨 緊急警報！只剩最後 3 分鐘！引擎過載倒數中！", "warn3", 5200);
+          }
+        } else if (newPhase === "exploded") {
+          document.body.classList.add("phase-exploded");
+          document.body.classList.remove("phase-final10");
+          countdownIcon.textContent = "💥";
+          countdownLabelMain.textContent = "時間到・防盜系統已引爆！";
+          countdownLabelSub.textContent = "本次聖誕解謎抽獎活動已結束";
+        } else {
+          countdownIcon.textContent = "⏳";
+          countdownLabelMain.textContent = "雪橇救援限時倒數";
+          countdownLabelSub.textContent = "極光護盾穩定中・抽獎期間倒數持續進行";
+        }
+      }
+
+      function triggerExplosion(withAnimation = true) {
+        // Immediately cancel any in-flight gift unboxing so no prize can be granted after 00:00
+        if (unboxTimeoutId) {
+          clearTimeout(unboxTimeoutId);
+          unboxTimeoutId = null;
+        }
+        isOpeningGift = false;
+        timerState.exploded = true;
+        timerState.running = false;
+        timerState.remainingMs = 0;
+        saveTimerState();
+
+        pinInput.blur();
+        pinInput.disabled = true;
+        giftBoxBtn.disabled = true;
+        submitPinBtn.disabled = true;
+
+        applyTimerPhase("exploded", false);
+        updateTimerControlsUI();
+
+        if (withAnimation) {
+          playExplosionSound();
+          launchExplosionVisuals();
+
+          explosionFlash.classList.remove("blast");
+          void explosionFlash.offsetWidth;
+          explosionFlash.classList.add("blast");
+
+          document.body.classList.remove("exploding-shake");
+          void document.body.offsetWidth;
+          document.body.classList.add("exploding-shake");
+
+          setTimeout(() => {
+            document.body.classList.remove("exploding-shake");
+            if (timerState.exploded) {
+              explosionOverlay.classList.add("active");
+            }
+          }, 480);
+        } else {
+          explosionOverlay.classList.add("active");
+        }
+      }
+
+      function updateTimerControlsUI() {
+        if (timerState.exploded) {
+          timerToggleBtn.textContent = "💥 已引爆（請重設）";
+          timerToggleBtn.disabled = true;
+        } else {
+          timerToggleBtn.disabled = false;
+          timerToggleBtn.textContent = timerState.running ? "⏸️ 暫停倒數" : "▶️ 繼續倒數";
+        }
+      }
+
+      function setTimerToMs(ms, startRunning = true) {
+        if (unboxTimeoutId) {
+          clearTimeout(unboxTimeoutId);
+          unboxTimeoutId = null;
+        }
+        clearExplosionCanvas();
+        explosionOverlay.classList.remove("active");
+        explosionFlash.classList.remove("blast");
+        document.body.classList.remove("exploding-shake", "phase-final10");
+
+        pinInput.disabled = false;
+        submitPinBtn.disabled = false;
+        giftBoxBtn.disabled = false;
+
+        timerState.remainingMs = Math.min(TOTAL_TIME_MS, Math.max(0, ms));
+        timerState.running = startRunning;
+        timerState.lastTickAt = Date.now();
+        timerState.exploded = false;
+        lastRenderedWholeSec = null;
+        saveTimerState();
+
+        // Determine immediate phase without playing stale transition sounds
+        const initPhase = timerState.remainingMs <= WARN3_MS
+          ? "warn3"
+          : (timerState.remainingMs <= WARN5_MS ? "warn5" : "normal");
+        applyTimerPhase(initPhase, false);
+        renderTimerDisplay(false);
+        updateTimerControlsUI();
+
+        if (currentScreen === "lock") {
+          setTimeout(() => pinInput.focus(), 60);
+        }
+      }
+
+      function renderTimerDisplay(allowEffects = true) {
+        const remMs = timerState.remainingMs;
+        const wholeSec = Math.max(0, Math.ceil(remMs / 1000));
+        const pct = Math.max(0, Math.min(100, (remMs / TOTAL_TIME_MS) * 100));
+
+        countdownDigits.textContent = formatTimeMs(remMs);
+        countdownBarFill.style.width = `${pct}%`;
+
+        // Phase transitions
+        if (remMs <= 0) {
+          if (!timerState.exploded) {
+            triggerExplosion(true);
+          }
+          return;
+        }
+
+        if (remMs <= WARN3_MS) {
+          if (currentTimerPhase !== "warn3") {
+            applyTimerPhase("warn3", allowEffects);
+          }
+        } else if (remMs <= WARN5_MS) {
+          if (currentTimerPhase !== "warn5") {
+            applyTimerPhase("warn5", allowEffects);
+          }
+        } else if (currentTimerPhase !== "normal") {
+          applyTimerPhase("normal", false);
+        }
+
+        // Final 10 seconds dramatic tremor + per-second tick beep
+        const isFinal10 = wholeSec > 0 && wholeSec <= 10 && timerState.running;
+        document.body.classList.toggle("phase-final10", isFinal10);
+
+        if (wholeSec !== lastRenderedWholeSec) {
+          lastRenderedWholeSec = wholeSec;
+          if (allowEffects && timerState.running) {
+            if (currentTimerPhase === "warn3") {
+              countdownDigits.classList.add("tick-pop");
+              setTimeout(() => countdownDigits.classList.remove("tick-pop"), 170);
+            }
+            if (wholeSec > 0 && wholeSec <= 10) {
+              playCountdownTick(wholeSec);
+            }
+          }
+        }
+      }
+
+      function tickCountdown() {
+        const now = Date.now();
+        if (timerState.running && !timerState.exploded) {
+          const delta = Math.max(0, now - timerState.lastTickAt);
+          timerState.lastTickAt = now;
+          timerState.remainingMs = Math.max(0, timerState.remainingMs - delta);
+          saveTimerState();
+          renderTimerDisplay(true);
+        } else {
+          timerState.lastTickAt = now;
+        }
+      }
+
       function updatePinDots(isError = false) {
         const len = pinInput.value.length;
         pinLeds.forEach((led, idx) => {
@@ -1721,6 +2840,7 @@
       }
 
       function appendDigit(digit) {
+        if (timerState.exploded) return;
         clearError();
         if (pinInput.value.length >= 4) return;
         pinInput.value += digit;
@@ -1730,6 +2850,7 @@
       }
 
       function handleBackspace() {
+        if (timerState.exploded) return;
         clearError();
         if (pinInput.value.length > 0) {
           pinInput.value = pinInput.value.slice(0, -1);
@@ -1740,6 +2861,7 @@
       }
 
       function handleClearPin() {
+        if (timerState.exploded) return;
         clearError();
         pinInput.value = "";
         playKeyClick(-4);
@@ -1748,6 +2870,7 @@
       }
 
       function verifyPin() {
+        if (timerState.exploded) return;
         const entered = pinInput.value.trim();
         if (entered === CORRECT_PIN) {
           clearError();
@@ -1787,10 +2910,15 @@
       }
 
       function switchToLockScreen() {
+        if (timerState.exploded) return;
         playResetClick();
         currentScreen = "lock";
         isOpeningGift = false;
         hasDrawnThisTurn = false;
+        if (unboxTimeoutId) {
+          clearTimeout(unboxTimeoutId);
+          unboxTimeoutId = null;
+        }
 
         // Immediately clear all state for the next student
         pinInput.value = "";
@@ -1829,7 +2957,7 @@
       }
 
       function openGiftBox() {
-        if (isOpeningGift || hasDrawnThisTurn) return;
+        if (timerState.exploded || isOpeningGift || hasDrawnThisTurn) return;
 
         if (state.mode === "limited" && getRemainingTotal() <= 0) {
           resetLotteryVisuals();
@@ -1842,7 +2970,10 @@
         lotterySub.textContent = "✨ 禮物盒搖晃中⋯⋯幸運大獎即將揭曉！";
         playGiftShakeSound();
 
-        setTimeout(() => {
+        unboxTimeoutId = setTimeout(() => {
+          unboxTimeoutId = null;
+          if (timerState.exploded) return;
+
           const prize = drawRandomPrize();
           isOpeningGift = false;
 
@@ -1924,7 +3055,7 @@
           return;
         }
 
-        if (currentScreen !== "lock") return;
+        if (currentScreen !== "lock" || timerState.exploded) return;
 
         if (e.key === "Enter") {
           e.preventDefault();
@@ -1991,12 +3122,52 @@
       // Teacher Modal Controls
       teacherBtn.addEventListener("click", () => {
         updatePoolUI();
+        updateTimerControlsUI();
         teacherModal.classList.add("open");
       });
       modalClose.addEventListener("click", () => teacherModal.classList.remove("open"));
       closeModalBtn.addEventListener("click", () => teacherModal.classList.remove("open"));
       teacherModal.addEventListener("click", (e) => {
         if (e.target === teacherModal) teacherModal.classList.remove("open");
+      });
+
+      // Teacher Timer Controls
+      timerToggleBtn.addEventListener("click", () => {
+        if (timerState.exploded) return;
+        timerState.running = !timerState.running;
+        timerState.lastTickAt = Date.now();
+        saveTimerState();
+        renderTimerDisplay(false);
+        updateTimerControlsUI();
+        playKeyClick(3);
+      });
+
+      timerResetBtn.addEventListener("click", () => {
+        setTimerToMs(TOTAL_TIME_MS, true);
+        switchToLockScreen();
+        teacherModal.classList.remove("open");
+        playKeyClick(6);
+      });
+
+      explosionResetBtn.addEventListener("click", () => {
+        setTimerToMs(TOTAL_TIME_MS, true);
+        switchToLockScreen();
+        playKeyClick(6);
+      });
+
+      test5mBtn.addEventListener("click", () => {
+        setTimerToMs(WARN5_MS + 2200, true); // 05:02 -> crosses into 05:00 in 2s
+        teacherModal.classList.remove("open");
+      });
+
+      test3mBtn.addEventListener("click", () => {
+        setTimerToMs(WARN3_MS + 2200, true); // 03:02 -> crosses into 03:00 in 2s
+        teacherModal.classList.remove("open");
+      });
+
+      testBoomBtn.addEventListener("click", () => {
+        setTimerToMs(5200, true); // 00:05 -> final countdown tremor + BOOM!
+        teacherModal.classList.remove("open");
       });
 
       modeLimitedBtn.addEventListener("click", () => {
@@ -2021,8 +3192,24 @@
       // Initial Setup
       updatePoolUI();
       updatePinDots(false);
+      updateTimerControlsUI();
+
+      if (timerState.exploded || timerState.remainingMs <= 0) {
+        triggerExplosion(false);
+      } else {
+        const startPhase = timerState.remainingMs <= WARN3_MS
+          ? "warn3"
+          : (timerState.remainingMs <= WARN5_MS ? "warn5" : "normal");
+        applyTimerPhase(startPhase, false);
+        renderTimerDisplay(false);
+      }
+
+      setInterval(tickCountdown, 120);
+
       window.addEventListener("load", () => {
-        pinInput.focus();
+        if (!timerState.exploded) {
+          pinInput.focus();
+        }
       });
     })();
   </script>
