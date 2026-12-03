@@ -1407,6 +1407,46 @@
       align-items: center;
       gap: 6px;
     }
+    .timer-duration-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid #ead8b8;
+      flex-wrap: wrap;
+    }
+    .timer-duration-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .timer-duration-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-unit {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #6b5344;
+    }
+    .timer-apply-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--red-main);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .timer-apply-btn:hover { filter: brightness(1.08); }
+    .timer-apply-btn:active { transform: scale(0.96); }
     .timer-control-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2007,7 +2047,7 @@
       </svg>
       <div class="explosion-emoji" aria-hidden="true">💥</div>
       <h2 id="explosion-title" class="explosion-title">BOOM！時間到！</h2>
-      <p class="explosion-desc">
+      <p class="explosion-desc" id="explosion-desc">
         20 分鐘限時已歸零，北極雪橇防盜系統已自毀引爆！<br />
         本次聖誕解謎抽獎活動正式結束！
       </p>
@@ -2028,7 +2068,19 @@
         <button type="button" class="modal-close" id="modal-close" aria-label="關閉">✕</button>
       </div>
 
-      <div class="modal-section-title">⏱️ 限時 20 分鐘倒數控制</div>
+      <div class="modal-section-title" id="timer-section-title">⏱️ 限時倒數控制（目前設定 20 分鐘）</div>
+      <div class="timer-duration-row">
+        <span class="timer-duration-label">限時總時長</span>
+        <div class="timer-duration-controls">
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" id="timer-min-minus" aria-label="減少1分鐘">−</button>
+            <input type="number" id="timer-minutes-input" class="qty-input" min="1" max="120" value="20" aria-label="限時分鐘數" />
+            <button type="button" class="qty-btn" id="timer-min-plus" aria-label="增加1分鐘">+</button>
+          </div>
+          <span class="timer-unit">分鐘</span>
+          <button type="button" class="timer-apply-btn" id="timer-apply-btn">✅ 套用並重設</button>
+        </div>
+      </div>
       <div class="timer-control-grid">
         <button type="button" class="t-ctrl-btn primary" id="timer-toggle-btn">⏸️ 暫停倒數</button>
         <button type="button" class="t-ctrl-btn" id="timer-reset-btn">🔄 重設 20:00 並復原</button>
@@ -2078,9 +2130,12 @@
       const STORAGE_KEY = "christmas_sleigh_lottery_v2";
       const LEGACY_STORAGE_KEY = "christmas_sleigh_lottery_v1";
       const TIMER_STORAGE_KEY = "christmas_sleigh_timer_v1";
-      const TOTAL_TIME_MS = 20 * 60 * 1000; // 20 minutes
-      const WARN5_MS = 5 * 60 * 1000;       // 5 minutes
-      const WARN3_MS = 3 * 60 * 1000;       // 3 minutes
+      const DEFAULT_DURATION_MIN = 20;
+      const TOTAL_TIME_MS = DEFAULT_DURATION_MIN * 60 * 1000; // Default 20 minutes
+      const MIN_DURATION_MIN = 1;
+      const MAX_DURATION_MIN = 120;
+      const WARN5_MS = 5 * 60 * 1000;       // 5 minutes (fixed)
+      const WARN3_MS = 3 * 60 * 1000;       // 3 minutes (fixed)
 
       const TIER_CYCLE = ["tier-grand", "tier-candy", "tier-sticker", "tier-card"];
 
@@ -2155,12 +2210,16 @@
           if (raw) {
             const p = JSON.parse(raw);
             if (p && typeof p.remainingMs === "number") {
+              const durationMs = typeof p.durationMs === "number" && p.durationMs >= MIN_DURATION_MIN * 60 * 1000
+                ? Math.min(MAX_DURATION_MIN * 60 * 1000, p.durationMs)
+                : TOTAL_TIME_MS;
               let rem = p.remainingMs;
               if (p.running && typeof p.lastTickAt === "number") {
                 rem = Math.max(0, rem - Math.max(0, now - p.lastTickAt));
               }
               return {
-                remainingMs: Math.min(TOTAL_TIME_MS, Math.max(0, rem)),
+                durationMs,
+                remainingMs: Math.min(Math.max(durationMs, rem), Math.max(0, rem)),
                 running: rem > 0 ? Boolean(p.running) : false,
                 lastTickAt: now,
                 exploded: rem <= 0 || Boolean(p.exploded)
@@ -2169,6 +2228,7 @@
           }
         } catch (_) {}
         return {
+          durationMs: TOTAL_TIME_MS,
           remainingMs: TOTAL_TIME_MS,
           running: true,
           lastTickAt: now,
@@ -2781,8 +2841,14 @@
       const phaseAlertBanner = document.getElementById("phase-alert-banner");
       const explosionFlash = document.getElementById("explosion-flash");
       const explosionOverlay = document.getElementById("explosion-overlay");
+      const explosionDesc = document.getElementById("explosion-desc");
       const explosionResetBtn = document.getElementById("explosion-reset-btn");
 
+      const timerSectionTitle = document.getElementById("timer-section-title");
+      const timerMinMinus = document.getElementById("timer-min-minus");
+      const timerMinutesInput = document.getElementById("timer-minutes-input");
+      const timerMinPlus = document.getElementById("timer-min-plus");
+      const timerApplyBtn = document.getElementById("timer-apply-btn");
       const timerToggleBtn = document.getElementById("timer-toggle-btn");
       const timerResetBtn = document.getElementById("timer-reset-btn");
       const test5mBtn = document.getElementById("test-5m-btn");
@@ -2889,7 +2955,21 @@
         }
       }
 
+      function getConfiguredMinutes() {
+        return Math.max(MIN_DURATION_MIN, Math.round((timerState.durationMs || TOTAL_TIME_MS) / 60000));
+      }
+
       function updateTimerControlsUI() {
+        const mins = getConfiguredMinutes();
+        const formattedDur = `${String(mins).padStart(2, "0")}:00`;
+        timerSectionTitle.textContent = `⏱️ 限時倒數控制（目前設定 ${mins} 分鐘）`;
+        timerResetBtn.textContent = `🔄 重設 ${formattedDur} 並復原`;
+        explosionResetBtn.textContent = `⚙️ 老師重新啟動（重設 ${formattedDur} 倒數）`;
+        explosionDesc.innerHTML = `${mins} 分鐘限時已歸零，北極雪橇防盜系統已自毀引爆！<br />本次聖誕解謎抽獎活動正式結束！`;
+        if (document.activeElement !== timerMinutesInput) {
+          timerMinutesInput.value = mins;
+        }
+
         if (timerState.exploded) {
           timerToggleBtn.textContent = "💥 已引爆（請重設）";
           timerToggleBtn.disabled = true;
@@ -2913,7 +2993,8 @@
         submitPinBtn.disabled = false;
         giftBoxBtn.disabled = false;
 
-        timerState.remainingMs = Math.min(TOTAL_TIME_MS, Math.max(0, ms));
+        const maxAllowedMs = Math.max(timerState.durationMs || TOTAL_TIME_MS, ms);
+        timerState.remainingMs = Math.min(maxAllowedMs, Math.max(0, ms));
         timerState.running = startRunning;
         timerState.lastTickAt = Date.now();
         timerState.exploded = false;
@@ -2936,7 +3017,8 @@
       function renderTimerDisplay(allowEffects = true) {
         const remMs = timerState.remainingMs;
         const wholeSec = Math.max(0, Math.ceil(remMs / 1000));
-        const pct = Math.max(0, Math.min(100, (remMs / TOTAL_TIME_MS) * 100));
+        const denomMs = Math.max(1, timerState.durationMs || TOTAL_TIME_MS);
+        const pct = Math.max(0, Math.min(100, (remMs / denomMs) * 100));
 
         countdownDigits.textContent = formatTimeMs(remMs);
         countdownBarFill.style.width = `${pct}%`;
@@ -3470,6 +3552,41 @@
       });
 
       // Teacher Timer Controls
+      function applyCustomDuration() {
+        const mins = Math.max(
+          MIN_DURATION_MIN,
+          Math.min(MAX_DURATION_MIN, Math.floor(Number(timerMinutesInput.value) || DEFAULT_DURATION_MIN))
+        );
+        timerMinutesInput.value = mins;
+        timerState.durationMs = mins * 60 * 1000;
+        setTimerToMs(timerState.durationMs, true);
+        playKeyClick(5);
+      }
+
+      timerMinMinus.addEventListener("click", () => {
+        const cur = Math.floor(Number(timerMinutesInput.value) || getConfiguredMinutes());
+        timerMinutesInput.value = Math.max(MIN_DURATION_MIN, cur - 1);
+        playKeyClick(-1);
+      });
+
+      timerMinPlus.addEventListener("click", () => {
+        const cur = Math.floor(Number(timerMinutesInput.value) || getConfiguredMinutes());
+        timerMinutesInput.value = Math.min(MAX_DURATION_MIN, cur + 1);
+        playKeyClick(2);
+      });
+
+      timerMinutesInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyCustomDuration();
+        }
+      });
+
+      timerApplyBtn.addEventListener("click", () => {
+        applyCustomDuration();
+        teacherModal.classList.remove("open");
+      });
+
       timerToggleBtn.addEventListener("click", () => {
         if (timerState.exploded) return;
         timerState.running = !timerState.running;
@@ -3481,14 +3598,14 @@
       });
 
       timerResetBtn.addEventListener("click", () => {
-        setTimerToMs(TOTAL_TIME_MS, true);
+        setTimerToMs(timerState.durationMs || TOTAL_TIME_MS, true);
         switchToLockScreen();
         teacherModal.classList.remove("open");
         playKeyClick(6);
       });
 
       explosionResetBtn.addEventListener("click", () => {
-        setTimerToMs(TOTAL_TIME_MS, true);
+        setTimerToMs(timerState.durationMs || TOTAL_TIME_MS, true);
         switchToLockScreen();
         playKeyClick(6);
       });
