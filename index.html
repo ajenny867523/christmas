@@ -361,6 +361,15 @@
       transform: translateY(-1px);
     }
     .util-btn:active { transform: scale(0.96); }
+    .util-btn.bgm-waiting {
+      border-color: var(--gold-bright);
+      background: rgba(184, 20, 32, 0.88);
+      animation: bgmInvite 1.8s ease-in-out infinite;
+    }
+    @keyframes bgmInvite {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 125, 0.55); }
+      50% { box-shadow: 0 0 18px 3px rgba(255, 224, 125, 0.85); }
+    }
 
     /* Snow Hills Silhouette at Bottom */
     .snow-ground {
@@ -1447,6 +1456,66 @@
     }
     .timer-apply-btn:hover { filter: brightness(1.08); }
     .timer-apply-btn:active { transform: scale(0.96); }
+    .music-settings-box {
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid #ead8b8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .music-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .music-vol-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--green-forest);
+      cursor: pointer;
+    }
+    .music-url-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .music-url-label {
+      width: 66px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #6b5344;
+      flex-shrink: 0;
+    }
+    .music-url-input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #e0cba6;
+      background: #fffdf9;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      user-select: text;
+    }
+    .music-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .music-engine-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-forest);
+    }
     .timer-control-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1886,8 +1955,12 @@
   <!-- Twinkling Christmas Lights -->
   <div class="fairy-lights" aria-hidden="true" id="fairy-lights"></div>
 
-  <!-- Top-Right Teacher / Sound Controls -->
+  <!-- Top-Right Teacher / Music / Sound Controls -->
   <div class="top-controls">
+    <button type="button" class="util-btn bgm-waiting" id="bgm-toggle" aria-label="切換背景音樂">
+      <span id="bgm-icon">🎵</span>
+      <span id="bgm-text">開啟背景音樂</span>
+    </button>
     <button type="button" class="util-btn" id="sound-toggle" aria-label="切換音效">
       <span id="sound-icon">🔊</span>
       <span id="sound-text">音效開</span>
@@ -1897,6 +1970,9 @@
       <span id="pool-badge">剩餘 5/5</span>
     </button>
   </div>
+
+  <!-- Hidden YouTube Background Music Player Host -->
+  <div id="yt-bgm-host" style="position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;bottom:0;left:0;overflow:hidden;" aria-hidden="true"></div>
 
   <!-- Snow Hills Silhouette -->
   <div class="snow-ground" aria-hidden="true">
@@ -2091,6 +2167,34 @@
         <button type="button" class="t-ctrl-btn danger" id="test-boom-btn">💥 試看 5秒爆炸</button>
       </div>
 
+      <div class="modal-section-title">🎵 背景音樂設定（支援 YouTube 連結＋離線備援配樂）</div>
+      <div class="music-settings-box">
+        <div class="music-vol-row">
+          <span>🔊 音樂音量</span>
+          <input type="range" id="bgm-volume-slider" min="0" max="100" value="55" />
+          <span id="bgm-volume-val">55%</span>
+        </div>
+        <div class="music-url-row">
+          <span class="music-url-label">輕快背景</span>
+          <input type="text" class="music-url-input" id="yt-url-normal" placeholder="貼上 YouTube 網址或影片 ID" />
+        </div>
+        <div class="music-url-row">
+          <span class="music-url-label">緊張倒數</span>
+          <input type="text" class="music-url-input" id="yt-url-tense" placeholder="貼上 YouTube 網址或影片 ID" />
+        </div>
+        <div class="music-url-row">
+          <span class="music-url-label">抽獎配樂</span>
+          <input type="text" class="music-url-input" id="yt-url-lottery" placeholder="貼上 YouTube 網址或影片 ID" />
+        </div>
+        <div class="music-footer-row">
+          <span class="music-engine-status" id="music-engine-status">🎵 音樂準備中</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="t-ctrl-btn" id="music-restore-btn" style="padding:5px 9px;font-size:0.78rem;">恢復預設</button>
+            <button type="button" class="timer-apply-btn" id="music-apply-btn" style="padding:5px 11px;font-size:0.8rem;">✅ 套用配樂</button>
+          </div>
+        </div>
+      </div>
+
       <div class="modal-section-title">🎁 禮物名稱與數量設定（即時生效）</div>
       <div class="mode-switch">
         <button type="button" class="mode-btn" id="mode-limited">📦 限量名額模式（依剩餘數量）</button>
@@ -2127,9 +2231,11 @@
          1. CONFIG & PRIZE POOL STATE
          ===================================================== */
       const CORRECT_PIN = "3469";
-      const STORAGE_KEY = "christmas_sleigh_lottery_v2";
+      const STORAGE_KEY = "christmas_sleigh_lottery_v3";
+      const V2_STORAGE_KEY = "christmas_sleigh_lottery_v2";
       const LEGACY_STORAGE_KEY = "christmas_sleigh_lottery_v1";
       const TIMER_STORAGE_KEY = "christmas_sleigh_timer_v1";
+      const MUSIC_STORAGE_KEY = "christmas_sleigh_music_v1";
       const DEFAULT_DURATION_MIN = 20;
       const TOTAL_TIME_MS = DEFAULT_DURATION_MIN * 60 * 1000; // Default 20 minutes
       const MIN_DURATION_MIN = 1;
@@ -2142,7 +2248,8 @@
       const DEFAULT_PRIZES = [
         {
           id: "grand",
-          label: "🌟 聖誕特級大獎",
+          label: "聖誕特級大獎",
+          icon: "🌟",
           total: 1,
           remaining: 1,
           tierClass: "tier-grand",
@@ -2151,7 +2258,8 @@
         },
         {
           id: "candy",
-          label: "🍬 馴鹿能量糖果包",
+          label: "馴鹿能量糖果包",
+          icon: "🍬",
           total: 1,
           remaining: 1,
           tierClass: "tier-candy",
@@ -2160,7 +2268,8 @@
         },
         {
           id: "sticker",
-          label: "✨ 聖誕限定貼紙組",
+          label: "聖誕限定貼紙組",
+          icon: "✨",
           total: 1,
           remaining: 1,
           tierClass: "tier-sticker",
@@ -2169,7 +2278,8 @@
         },
         {
           id: "blessing",
-          label: "🎄 聖誕老人特別祝福卡",
+          label: "聖誕老人特別祝福卡",
+          icon: "🎄",
           total: 2,
           remaining: 2,
           tierClass: "tier-card",
@@ -2178,18 +2288,34 @@
         }
       ];
 
+      const DEFAULT_ICON_BY_ID = {
+        grand: "🌟",
+        candy: "🍬",
+        sticker: "✨",
+        blessing: "🎄"
+      };
+
+      const LEGACY_EMOJI_LABEL_MAP = {
+        "🌟 聖誕特級大獎": "聖誕特級大獎",
+        "🍬 馴鹿能量糖果包": "馴鹿能量糖果包",
+        "✨ 聖誕限定貼紙組": "聖誕限定貼紙組",
+        "🎄 聖誕老人特別祝福卡": "聖誕老人特別祝福卡",
+        "🎁 聖誕驚喜小禮": "聖誕驚喜小禮"
+      };
+
       function cloneDefaultPrizes() {
         return DEFAULT_PRIZES.map(p => ({ ...p }));
       }
 
-      function extractPrizeEmoji(label) {
+      function extractPrizeEmoji(label, fallbackIcon = "🎁") {
         const trimmed = (label || "").trim();
-        if (!trimmed) return "🎁";
-        try {
-          const match = trimmed.match(/\p{Extended_Pictographic}/u);
-          if (match) return match[0];
-        } catch (_) {}
-        return "🎁";
+        if (trimmed) {
+          try {
+            const match = trimmed.match(/\p{Extended_Pictographic}/u);
+            if (match) return match[0];
+          } catch (_) {}
+        }
+        return fallbackIcon || "🎁";
       }
 
       let state = loadState();
@@ -2242,13 +2368,19 @@
         } catch (_) {}
       }
 
-      function normalizePrize(p, idx) {
+      function normalizePrize(p, idx, stripLegacyDefaults = false) {
         const total = Math.max(0, Math.min(999, Math.floor(Number(p.total) || 0)));
         const rawRem = p.remaining === undefined || p.remaining === null ? total : Number(p.remaining);
         const remaining = Math.max(0, Math.min(999, Math.floor(Number.isFinite(rawRem) ? rawRem : total)));
+        const id = typeof p.id === "string" && p.id ? p.id : `prize_${Date.now()}_${idx}`;
+        let label = typeof p.label === "string" ? p.label : "聖誕驚喜小禮";
+        if (stripLegacyDefaults && LEGACY_EMOJI_LABEL_MAP[label.trim()]) {
+          label = LEGACY_EMOJI_LABEL_MAP[label.trim()];
+        }
         return {
-          id: typeof p.id === "string" && p.id ? p.id : `prize_${Date.now()}_${idx}`,
-          label: typeof p.label === "string" ? p.label : "🎁 聖誕驚喜小禮",
+          id,
+          label,
+          icon: typeof p.icon === "string" && p.icon ? p.icon : (DEFAULT_ICON_BY_ID[id] || "🎁"),
           total: Math.max(total, remaining),
           remaining,
           tierClass: TIER_CYCLE.includes(p.tierClass) ? p.tierClass : TIER_CYCLE[idx % TIER_CYCLE.length],
@@ -2265,7 +2397,18 @@
             if (parsed && Array.isArray(parsed.prizes)) {
               return {
                 mode: parsed.mode === "weighted" ? "weighted" : "limited",
-                prizes: parsed.prizes.map((p, idx) => normalizePrize(p, idx))
+                prizes: parsed.prizes.map((p, idx) => normalizePrize(p, idx, false))
+              };
+            }
+          }
+          // Migrate from v2 (strip leading emojis on untouched default labels)
+          const v2Raw = localStorage.getItem(V2_STORAGE_KEY);
+          if (v2Raw) {
+            const v2 = JSON.parse(v2Raw);
+            if (v2 && Array.isArray(v2.prizes)) {
+              return {
+                mode: v2.mode === "weighted" ? "weighted" : "limited",
+                prizes: v2.prizes.map((p, idx) => normalizePrize(p, idx, true))
               };
             }
           }
@@ -2304,12 +2447,69 @@
       }
 
       /* =====================================================
-         2. WEB AUDIO API FESTIVE SOUND ENGINE (OFFLINE READY)
+         2. UPGRADED SFX + YOUTUBE / SYNTH HYBRID BGM ENGINE
          ===================================================== */
+      const DEFAULT_YT_TRACKS = {
+        normal: "X4T8QbjSuGw",  // 輕快背景音樂
+        tense: "oQFGj0PP9_s",   // 緊張配樂（<= 5 分鐘 & <= 3 分鐘）
+        lottery: "nenybhf3WmU"  // 抽獎配樂（第二畫面抽獎）
+      };
+
+      const TRACK_META = {
+        normal: { icon: "🎵", label: "輕快BGM" },
+        tense: { icon: "🔥", label: "緊張配樂" },
+        lottery: { icon: "🎁", label: "抽獎配樂" }
+      };
+
+      function parseYouTubeId(input) {
+        const raw = (input || "").trim();
+        if (!raw) return "";
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+        const m1 = raw.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+        if (m1) return m1[1];
+        const m2 = raw.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+        if (m2) return m2[1];
+        const m3 = raw.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+        if (m3) return m3[1];
+        return "";
+      }
+
+      function loadMusicSettings() {
+        try {
+          const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              volume: typeof p.volume === "number" ? Math.max(0, Math.min(100, p.volume)) : 55,
+              tracks: {
+                normal: parseYouTubeId(p.tracks?.normal) || DEFAULT_YT_TRACKS.normal,
+                tense: parseYouTubeId(p.tracks?.tense) || DEFAULT_YT_TRACKS.tense,
+                lottery: parseYouTubeId(p.tracks?.lottery) || DEFAULT_YT_TRACKS.lottery
+              }
+            };
+          }
+        } catch (_) {}
+        return { volume: 55, tracks: { ...DEFAULT_YT_TRACKS } };
+      }
+
+      function saveMusicSettings() {
+        try {
+          localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify(musicConfig));
+        } catch (_) {}
+      }
+
+      let musicConfig = loadMusicSettings();
+      let bgmEnabled = true;
+      let bgmUnlocked = false;
+      let activeTrackKey = null; // "normal" | "tense" | "lottery" | null
+      let ytPlayer = null;
+      let ytApiReady = false;
+      let ytFailedTracks = {};
+      let synthBgmIntervalId = null;
+      let synthStep = 0;
       let audioCtx = null;
 
-      function ensureAudio() {
-        if (!soundEnabled) return null;
+      function ensureAudioContext() {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
@@ -2321,8 +2521,13 @@
         return audioCtx;
       }
 
-      function playTone(freq, startOffset, duration, type = "triangle", gainPeak = 0.16) {
-        const ctx = ensureAudio();
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        return ensureAudioContext();
+      }
+
+      function playTone(freq, startOffset, duration, type = "triangle", gainPeak = 0.16, bypassSfxMute = false) {
+        const ctx = bypassSfxMute ? ensureAudioContext() : ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime + startOffset;
         const osc = ctx.createOscillator();
@@ -2331,7 +2536,7 @@
         osc.frequency.setValueAtTime(freq, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak), now + 0.014);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
         osc.connect(gain);
@@ -2340,65 +2545,372 @@
         osc.stop(now + duration + 0.02);
       }
 
+      function playNoiseHit(startOffset, duration, filterFreq = 2600, filterType = "bandpass", gainPeak = 0.14, bypassSfxMute = false) {
+        const ctx = bypassSfxMute ? ensureAudioContext() : ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + startOffset;
+        const bufLen = Math.max(256, Math.floor(ctx.sampleRate * duration));
+        const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 1.5);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(filterFreq, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(Math.max(0.0002, gainPeak), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      }
+
       function playKeyClick(pitchOffset = 0) {
-        playTone(620 + pitchOffset * 28, 0, 0.075, "sine", 0.11);
+        const base = 660 + pitchOffset * 32;
+        playTone(base, 0, 0.08, "triangle", 0.13);
+        playTone(base * 2, 0, 0.045, "sine", 0.05);
       }
 
       function playErrorSound() {
-        playTone(230, 0, 0.14, "sawtooth", 0.12);
-        playTone(175, 0.13, 0.22, "sawtooth", 0.12);
+        // Expressive game-show double buzzer
+        playTone(195, 0.00, 0.16, "sawtooth", 0.13);
+        playTone(184, 0.00, 0.16, "square", 0.07);
+        playTone(155, 0.17, 0.28, "sawtooth", 0.14);
+        playTone(146, 0.17, 0.28, "square", 0.08);
       }
 
       function playUnlockFanfare() {
-        // Cheerful Jingle Bells + victory chord arpeggio
+        // Festive sleigh-bell shimmer + lush holiday fanfare
+        for (let i = 0; i < 6; i++) {
+          playNoiseHit(i * 0.09, 0.07, 6800, "highpass", 0.06);
+        }
         const notes = [
-          [659.25, 0.00, 0.13], // E5
-          [659.25, 0.14, 0.13], // E5
-          [659.25, 0.28, 0.24], // E5
-          [523.25, 0.52, 0.13], // C5
-          [659.25, 0.65, 0.13], // E5
-          [783.99, 0.78, 0.16], // G5
-          [1046.5, 0.94, 0.42]  // C6
+          [659.25, 0.00, 0.13],
+          [659.25, 0.14, 0.13],
+          [659.25, 0.28, 0.22],
+          [523.25, 0.50, 0.13],
+          [659.25, 0.63, 0.13],
+          [783.99, 0.76, 0.18],
+          [1046.5, 0.94, 0.52]
         ];
         notes.forEach(([f, t, d]) => {
-          playTone(f, t, d, "triangle", 0.18);
-          playTone(f * 2, t, d * 0.6, "sine", 0.05);
+          playTone(f, t, d, "triangle", 0.19);
+          playTone(f * 1.5, t, d * 0.7, "sine", 0.06);
+          playTone(f * 2, t, d * 0.5, "sine", 0.05);
         });
+        // Warm victory chord at climax
+        [523.25, 659.25, 783.99].forEach(f => playTone(f, 0.94, 0.55, "sawtooth", 0.055));
       }
 
       function playGiftShakeSound() {
-        const steps = [330, 392, 440, 494, 587, 659, 740, 830];
-        steps.forEach((f, idx) => {
-          playTone(f, idx * 0.11, 0.11, "triangle", 0.12);
+        // Accelerating snare drumroll + magical rising harp glissando
+        let t = 0;
+        let gap = 0.11;
+        while (t < 1.06) {
+          const intensity = 0.06 + (t / 1.1) * 0.14;
+          playNoiseHit(t, 0.065, 1900 + t * 1400, "bandpass", intensity);
+          playTone(180 + t * 90, t, 0.05, "triangle", intensity * 0.5);
+          t += gap;
+          gap = Math.max(0.036, gap * 0.87);
+        }
+        const gliss = [392, 440, 494, 523, 587, 659, 740, 784, 880, 988];
+        gliss.forEach((f, idx) => {
+          playTone(f, idx * 0.105, 0.14, "sine", 0.08);
         });
       }
 
       function playPrizeRevealSound(isGrand) {
+        // Celebratory brass + sparkling chime + cheering shimmer
+        playNoiseHit(0.08, 0.75, 2200, "bandpass", isGrand ? 0.13 : 0.08);
         if (isGrand) {
-          const grandNotes = [
-            [523.25, 0.0, 0.14],
-            [659.25, 0.1, 0.14],
-            [783.99, 0.2, 0.14],
-            [1046.5, 0.3, 0.22],
+          const brass = [
+            [523.25, 0.00, 0.14],
+            [659.25, 0.09, 0.14],
+            [783.99, 0.18, 0.14],
+            [1046.5, 0.27, 0.25],
             [987.77, 0.48, 0.12],
-            [1046.5, 0.6, 0.55],
-            [1318.5, 0.6, 0.55]
+            [1046.5, 0.60, 0.75],
+            [1318.5, 0.60, 0.75],
+            [1567.98, 0.66, 0.65]
           ];
-          grandNotes.forEach(([f, t, d]) => playTone(f, t, d, "triangle", 0.2));
+          brass.forEach(([f, t, d]) => {
+            playTone(f, t, d, "triangle", 0.2);
+            playTone(f * 0.5, t, d, "sawtooth", 0.06);
+          });
         } else {
-          const chime = [
-            [523.25, 0.0, 0.16],
-            [659.25, 0.11, 0.16],
-            [783.99, 0.22, 0.2],
-            [1046.5, 0.34, 0.42]
+          const fanfare = [
+            [523.25, 0.00, 0.15],
+            [659.25, 0.10, 0.15],
+            [783.99, 0.20, 0.18],
+            [1046.5, 0.32, 0.55],
+            [1318.5, 0.38, 0.48]
           ];
-          chime.forEach(([f, t, d]) => playTone(f, t, d, "triangle", 0.17));
+          fanfare.forEach(([f, t, d]) => {
+            playTone(f, t, d, "triangle", 0.18);
+            playTone(f * 0.5, t, d, "sine", 0.07);
+          });
         }
       }
 
       function playResetClick() {
-        playTone(520, 0, 0.08, "sine", 0.1);
-        playTone(420, 0.08, 0.1, "sine", 0.09);
+        playTone(540, 0, 0.08, "triangle", 0.11);
+        playTone(420, 0.08, 0.11, "triangle", 0.1);
+      }
+
+      /* ---------- Polyphonic Web Audio BGM Sequencer (Offline / Fallback) ---------- */
+      const SYNTH_MELODY_NORMAL = [
+        659, 659, 659, 0, 659, 659, 659, 0,
+        659, 784, 523, 587, 659, 0, 0, 0,
+        698, 698, 698, 698, 698, 659, 659, 659,
+        659, 587, 587, 659, 587, 0, 784, 0
+      ];
+      const SYNTH_BASS_NORMAL = [
+        262, 0, 196, 0, 262, 0, 196, 0,
+        262, 0, 196, 0, 262, 294, 330, 0,
+        349, 0, 262, 0, 330, 0, 262, 0,
+        294, 0, 196, 0, 196, 247, 294, 0
+      ];
+
+      const SYNTH_MELODY_TENSE = [
+        440, 0, 440, 523, 494, 0, 440, 0,
+        440, 0, 587, 523, 494, 440, 392, 0
+      ];
+      const SYNTH_BASS_TENSE = [
+        110, 110, 131, 110, 110, 110, 147, 131,
+        110, 110, 165, 147, 131, 123, 110, 98
+      ];
+
+      const SYNTH_MELODY_LOTTERY = [
+        523, 659, 784, 659, 880, 784, 659, 784,
+        1046, 0, 988, 880, 784, 659, 587, 784
+      ];
+      const SYNTH_BASS_LOTTERY = [
+        131, 196, 131, 196, 175, 220, 175, 220,
+        196, 247, 196, 247, 131, 196, 262, 196
+      ];
+
+      function stopSynthBgm() {
+        if (synthBgmIntervalId) {
+          clearInterval(synthBgmIntervalId);
+          synthBgmIntervalId = null;
+        }
+      }
+
+      function startSynthBgm(trackKey) {
+        stopSynthBgm();
+        if (!bgmEnabled || !bgmUnlocked || timerState.exploded || musicConfig.volume <= 0) return;
+
+        synthStep = 0;
+        const isCritical = trackKey === "tense" && currentTimerPhase === "warn3";
+        const tempoMs = trackKey === "tense" ? (isCritical ? 145 : 180) : (trackKey === "lottery" ? 165 : 215);
+
+        synthBgmIntervalId = setInterval(() => {
+          if (!bgmEnabled || timerState.exploded || musicConfig.volume <= 0) {
+            stopSynthBgm();
+            return;
+          }
+          const volScale = (musicConfig.volume / 100) * 0.22;
+
+          if (trackKey === "normal") {
+            const idx = synthStep % SYNTH_MELODY_NORMAL.length;
+            const m = SYNTH_MELODY_NORMAL[idx];
+            const b = SYNTH_BASS_NORMAL[idx];
+            if (m) playTone(m, 0, 0.19, "triangle", volScale * 0.85, true);
+            if (b) playTone(b, 0, 0.22, "sine", volScale * 0.7, true);
+            if (idx % 2 === 0) playNoiseHit(0, 0.045, 7200, "highpass", volScale * 0.28, true);
+          } else if (trackKey === "tense") {
+            const idx = synthStep % SYNTH_MELODY_TENSE.length;
+            const m = SYNTH_MELODY_TENSE[idx];
+            const b = SYNTH_BASS_TENSE[idx];
+            if (b) playTone(b, 0, 0.14, "sawtooth", volScale * 0.72, true);
+            if (m) playTone(m, 0, 0.12, "square", volScale * 0.42, true);
+            if (idx % 2 === 0) playTone(isCritical ? 82 : 68, 0, 0.09, "sine", volScale * 1.15, true);
+            if (idx % 2 === 1) playNoiseHit(0, 0.035, 5200, "highpass", volScale * 0.34, true);
+          } else if (trackKey === "lottery") {
+            const idx = synthStep % SYNTH_MELODY_LOTTERY.length;
+            const m = SYNTH_MELODY_LOTTERY[idx];
+            const b = SYNTH_BASS_LOTTERY[idx];
+            if (m) playTone(m, 0, 0.15, "triangle", volScale * 0.8, true);
+            if (b) playTone(b, 0, 0.15, "sawtooth", volScale * 0.42, true);
+            if (idx % 4 === 0) playNoiseHit(0, 0.055, 2400, "bandpass", volScale * 0.35, true);
+          }
+          synthStep++;
+        }, tempoMs);
+      }
+
+      /* ---------- YouTube IFrame API + Auto Track Switcher ---------- */
+      const canUseYouTube = location.protocol === "http:" || location.protocol === "https:";
+
+      function getDesiredTrackKey() {
+        if (timerState.exploded) return null;
+        if (currentScreen === "lottery") return "lottery";
+        if (currentTimerPhase === "warn5" || currentTimerPhase === "warn3") return "tense";
+        return "normal";
+      }
+
+      function updateBgmUI() {
+        const bgmToggleEl = document.getElementById("bgm-toggle");
+        const bgmIconEl = document.getElementById("bgm-icon");
+        const bgmTextEl = document.getElementById("bgm-text");
+        const statusEl = document.getElementById("music-engine-status");
+        if (!bgmToggleEl) return;
+
+        if (!bgmEnabled) {
+          bgmToggleEl.classList.remove("bgm-waiting");
+          bgmIconEl.textContent = "🔇";
+          bgmTextEl.textContent = "音樂暫停";
+        } else if (!bgmUnlocked) {
+          bgmToggleEl.classList.add("bgm-waiting");
+          bgmIconEl.textContent = "🎵";
+          bgmTextEl.textContent = "開啟背景音樂";
+        } else {
+          bgmToggleEl.classList.remove("bgm-waiting");
+          const key = getDesiredTrackKey();
+          if (!key) {
+            bgmIconEl.textContent = "💥";
+            bgmTextEl.textContent = "活動結束";
+          } else {
+            const meta = TRACK_META[key];
+            bgmIconEl.textContent = meta.icon;
+            bgmTextEl.textContent = meta.label;
+          }
+        }
+
+        if (statusEl) {
+          const key = getDesiredTrackKey() || "normal";
+          if (!canUseYouTube) {
+            statusEl.textContent = "🎹 離線模式：使用內建聖誕合成配樂";
+          } else if (ytApiReady && !ytFailedTracks[key]) {
+            statusEl.textContent = "✅ YouTube 背景配樂引擎已連線";
+          } else if (ytFailedTracks[key]) {
+            statusEl.textContent = "🎹 此曲無法嵌入，已自動切換內建配樂";
+          } else {
+            statusEl.textContent = "⏳ 正在載入 YouTube 音樂引擎⋯";
+          }
+        }
+      }
+
+      function stopAllBgm() {
+        stopSynthBgm();
+        activeTrackKey = null;
+        if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          try { ytPlayer.pauseVideo(); } catch (_) {}
+        }
+        updateBgmUI();
+      }
+
+      function syncBgmPlayback(forceReload = false) {
+        const desired = getDesiredTrackKey();
+        if (!bgmEnabled || !bgmUnlocked || !desired || timerState.exploded) {
+          stopAllBgm();
+          return;
+        }
+
+        const vol = currentTimerPhase === "warn3" && desired === "tense"
+          ? Math.min(100, Math.round(musicConfig.volume * 1.25))
+          : musicConfig.volume;
+
+        const vid = musicConfig.tracks[desired];
+        const useYt = canUseYouTube && ytApiReady && ytPlayer && vid && !ytFailedTracks[desired];
+
+        if (useYt) {
+          stopSynthBgm();
+          try {
+            ytPlayer.setVolume(vol);
+            if (forceReload || activeTrackKey !== desired) {
+              activeTrackKey = desired;
+              ytPlayer.loadVideoById({ videoId: vid, startSeconds: 0 });
+            } else if (typeof ytPlayer.getPlayerState === "function" && ytPlayer.getPlayerState() !== 1) {
+              ytPlayer.playVideo();
+            }
+          } catch (_) {
+            ytFailedTracks[desired] = true;
+            activeTrackKey = desired;
+            startSynthBgm(desired);
+          }
+        } else {
+          if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+            try { ytPlayer.pauseVideo(); } catch (_) {}
+          }
+          if (forceReload || activeTrackKey !== desired || !synthBgmIntervalId) {
+            activeTrackKey = desired;
+            startSynthBgm(desired);
+          }
+        }
+        updateBgmUI();
+      }
+
+      function unlockAndStartBgm() {
+        ensureAudioContext();
+        if (!bgmUnlocked) {
+          bgmUnlocked = true;
+          if (bgmEnabled) {
+            syncBgmPlayback(true);
+          } else {
+            updateBgmUI();
+          }
+        }
+      }
+
+      function initYouTubeMusicEngine() {
+        if (!canUseYouTube) {
+          updateBgmUI();
+          return;
+        }
+        window.onYouTubeIframeAPIReady = () => {
+          ytPlayer = new YT.Player("yt-bgm-host", {
+            height: "1",
+            width: "1",
+            videoId: musicConfig.tracks.normal,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0
+            },
+            events: {
+              onReady: () => {
+                ytApiReady = true;
+                try { ytPlayer.setVolume(musicConfig.volume); } catch (_) {}
+                updateBgmUI();
+                if (bgmEnabled && bgmUnlocked && !timerState.exploded) {
+                  syncBgmPlayback(true);
+                }
+              },
+              onStateChange: (ev) => {
+                if (ev.data === YT.PlayerState.ENDED && bgmEnabled && !timerState.exploded) {
+                  try {
+                    ytPlayer.seekTo(0);
+                    ytPlayer.playVideo();
+                  } catch (_) {}
+                }
+              },
+              onError: () => {
+                const failedKey = activeTrackKey || getDesiredTrackKey() || "normal";
+                ytFailedTracks[failedKey] = true;
+                if (bgmEnabled && bgmUnlocked && !timerState.exploded) {
+                  startSynthBgm(failedKey);
+                }
+                updateBgmUI();
+              }
+            }
+          });
+        };
+
+        const scriptTag = document.createElement("script");
+        scriptTag.src = "https://www.youtube.com/iframe_api";
+        scriptTag.async = true;
+        document.head.appendChild(scriptTag);
       }
 
       function playWarn5Alert() {
@@ -2815,6 +3327,14 @@
       const soundToggle = document.getElementById("sound-toggle");
       const soundIcon = document.getElementById("sound-icon");
       const soundText = document.getElementById("sound-text");
+      const bgmToggle = document.getElementById("bgm-toggle");
+      const bgmVolumeSlider = document.getElementById("bgm-volume-slider");
+      const bgmVolumeVal = document.getElementById("bgm-volume-val");
+      const ytUrlNormalInput = document.getElementById("yt-url-normal");
+      const ytUrlTenseInput = document.getElementById("yt-url-tense");
+      const ytUrlLotteryInput = document.getElementById("yt-url-lottery");
+      const musicApplyBtn = document.getElementById("music-apply-btn");
+      const musicRestoreBtn = document.getElementById("music-restore-btn");
       const teacherBtn = document.getElementById("teacher-btn");
       const poolBadge = document.getElementById("pool-badge");
 
@@ -2910,6 +3430,13 @@
           countdownLabelMain.textContent = "雪橇救援限時倒數";
           countdownLabelSub.textContent = "極光護盾穩定中・抽獎期間倒數持續進行";
         }
+
+        if (bgmUnlocked && bgmEnabled) {
+          const speedUpSynth = newPhase === "warn3" && (!canUseYouTube || !ytApiReady || ytFailedTracks.tense);
+          syncBgmPlayback(speedUpSynth);
+        } else {
+          updateBgmUI();
+        }
       }
 
       function triggerExplosion(withAnimation = true) {
@@ -2928,6 +3455,7 @@
         pinInput.disabled = true;
         giftBoxBtn.disabled = true;
         submitPinBtn.disabled = true;
+        stopAllBgm();
 
         applyTimerPhase("exploded", false);
         updateTimerControlsUI();
@@ -3161,6 +3689,7 @@
         screenLottery.classList.add("active");
 
         resetLotteryVisuals();
+        syncBgmPlayback();
       }
 
       function resetLotteryVisuals() {
@@ -3206,6 +3735,7 @@
         screenLottery.classList.remove("active");
         screenLock.classList.add("active");
         updatePinDots(false);
+        syncBgmPlayback();
 
         setTimeout(() => pinInput.focus(), 60);
       }
@@ -3265,9 +3795,9 @@
           giftBoxBtn.style.display = "none";
           giftBoxBtn.classList.remove("opening");
 
-          const displayLabel = (prize.label || "").trim() || "🎁 聖誕驚喜小禮";
+          const displayLabel = (prize.label || "").trim() || "聖誕驚喜小禮";
           prizeBadge.textContent = prize.badge || "🎄 恭喜特務獲得！";
-          prizeEmoji.textContent = extractPrizeEmoji(displayLabel);
+          prizeEmoji.textContent = extractPrizeEmoji(displayLabel, prize.icon || "🎁");
           prizeName.textContent = displayLabel;
           prizeDesc.textContent = prize.desc || "恭喜抽中這份專屬聖誕好禮，快向老師領獎吧！";
 
@@ -3429,7 +3959,8 @@
         const tierClass = TIER_CYCLE[state.prizes.length % TIER_CYCLE.length];
         state.prizes.push({
           id: newId,
-          label: "🎁 聖誕驚喜小禮",
+          label: "聖誕驚喜小禮",
+          icon: "🎁",
           total: 1,
           remaining: 1,
           tierClass,
@@ -3531,6 +4062,73 @@
         playKeyClick(5);
       });
 
+      // Music Controls & First-Gesture Autoplay Unlock
+      function populateMusicModalInputs() {
+        bgmVolumeSlider.value = musicConfig.volume;
+        bgmVolumeVal.textContent = `${musicConfig.volume}%`;
+        ytUrlNormalInput.value = `https://www.youtube.com/watch?v=${musicConfig.tracks.normal}`;
+        ytUrlTenseInput.value = `https://www.youtube.com/watch?v=${musicConfig.tracks.tense}`;
+        ytUrlLotteryInput.value = `https://www.youtube.com/watch?v=${musicConfig.tracks.lottery}`;
+        updateBgmUI();
+      }
+
+      bgmToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        ensureAudioContext();
+        if (!bgmUnlocked) {
+          bgmUnlocked = true;
+          bgmEnabled = true;
+          syncBgmPlayback(true);
+        } else {
+          bgmEnabled = !bgmEnabled;
+          if (bgmEnabled) {
+            syncBgmPlayback(true);
+          } else {
+            stopAllBgm();
+          }
+        }
+        playKeyClick(3);
+      });
+
+      // Automatically unlock BGM on first click or keypress anywhere (if teacher hasn't muted it)
+      document.addEventListener("pointerdown", () => {
+        if (!bgmUnlocked && bgmEnabled && !timerState.exploded) {
+          unlockAndStartBgm();
+        }
+      }, { passive: true });
+
+      bgmVolumeSlider.addEventListener("input", () => {
+        musicConfig.volume = Math.max(0, Math.min(100, Number(bgmVolumeSlider.value) || 0));
+        bgmVolumeVal.textContent = `${musicConfig.volume}%`;
+        saveMusicSettings();
+        if (ytPlayer && typeof ytPlayer.setVolume === "function") {
+          try { ytPlayer.setVolume(musicConfig.volume); } catch (_) {}
+        }
+      });
+
+      musicApplyBtn.addEventListener("click", () => {
+        const nId = parseYouTubeId(ytUrlNormalInput.value) || DEFAULT_YT_TRACKS.normal;
+        const tId = parseYouTubeId(ytUrlTenseInput.value) || DEFAULT_YT_TRACKS.tense;
+        const lId = parseYouTubeId(ytUrlLotteryInput.value) || DEFAULT_YT_TRACKS.lottery;
+        musicConfig.tracks = { normal: nId, tense: tId, lottery: lId };
+        ytFailedTracks = {};
+        saveMusicSettings();
+        populateMusicModalInputs();
+        bgmUnlocked = true;
+        if (bgmEnabled) syncBgmPlayback(true);
+        playKeyClick(5);
+      });
+
+      musicRestoreBtn.addEventListener("click", () => {
+        musicConfig.tracks = { ...DEFAULT_YT_TRACKS };
+        musicConfig.volume = 55;
+        ytFailedTracks = {};
+        saveMusicSettings();
+        populateMusicModalInputs();
+        if (bgmEnabled && bgmUnlocked) syncBgmPlayback(true);
+        playKeyClick(4);
+      });
+
       // Sound Toggle
       soundToggle.addEventListener("click", () => {
         soundEnabled = !soundEnabled;
@@ -3543,6 +4141,7 @@
       teacherBtn.addEventListener("click", () => {
         updatePoolUI();
         updateTimerControlsUI();
+        populateMusicModalInputs();
         teacherModal.classList.add("open");
       });
       modalClose.addEventListener("click", () => teacherModal.classList.remove("open"));
@@ -3655,6 +4254,8 @@
       updatePoolUI();
       updatePinDots(false);
       updateTimerControlsUI();
+      populateMusicModalInputs();
+      initYouTubeMusicEngine();
 
       if (timerState.exploded || timerState.remainingMs <= 0) {
         triggerExplosion(false);
