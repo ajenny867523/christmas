@@ -1457,25 +1457,27 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: var(--cream);
       color: var(--text-dark);
       border-radius: 22px;
       border: 3px solid var(--gold-main);
       box-shadow: var(--shadow-deep);
-      padding: 24px 26px;
+      padding: 22px 24px;
       text-align: left;
     }
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 2px dashed rgba(182, 131, 30, 0.35);
     }
     .modal-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--red-dark);
     }
     .modal-close {
@@ -1492,16 +1494,16 @@
     .mode-switch {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .mode-btn {
       flex: 1;
-      padding: 10px 10px;
+      padding: 9px 10px;
       border-radius: 12px;
       border: 2px solid #d9c39b;
       background: #fff;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #5c4636;
       cursor: pointer;
@@ -1511,52 +1513,179 @@
       background: #e5f7ee;
       color: var(--green-forest);
     }
+    .pool-edit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #7c634d;
+      padding: 0 6px 6px;
+    }
     .pool-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
     .pool-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: 8px 10px;
       border-radius: 12px;
       background: #fff;
       border: 1.5px solid #ead8b8;
-      font-weight: 700;
-      font-size: 0.96rem;
     }
-    .pool-count {
-      padding: 3px 10px;
-      border-radius: 999px;
+    .prize-name-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #e0cba6;
+      background: #fffdf9;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      outline: none;
+      user-select: text;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .prize-name-input:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(31, 92, 65, 0.15);
+    }
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8efde;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1.5px solid #e2cda8;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
       background: var(--green-forest);
       color: var(--gold-bright);
-      font-size: 0.88rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .pool-count.zero {
-      background: #ddd;
-      color: #777;
+    .qty-btn:hover { background: var(--green-mid); }
+    .qty-btn:active { transform: scale(0.93); }
+    .qty-input {
+      width: 44px;
+      height: 28px;
+      border: 1px solid #d9c39b;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 900;
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -moz-appearance: textfield;
+    }
+    .qty-input::-webkit-inner-spin-button,
+    .qty-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .delete-prize-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid #f2c4c8;
+      background: #fff3f4;
+      color: var(--red-main);
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .delete-prize-btn:hover {
+      background: #ffd9dd;
+    }
+    .add-prize-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px dashed var(--green-mid);
+      background: #edf9f3;
+      color: var(--green-forest);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.15s ease;
+    }
+    .add-prize-btn:hover {
+      background: #daf3e6;
+    }
+    .pool-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f5ead4;
+      color: #5c4128;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .pool-empty-hint {
+      text-align: center;
+      padding: 14px;
+      color: #8c5a3c;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff8eb;
+      border-radius: 10px;
+      border: 1.5px dashed #dec397;
     }
     .modal-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .modal-action-btn {
       flex: 1;
-      padding: 11px 14px;
+      min-width: 120px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: none;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
     }
     .btn-reset-pool {
-      background: var(--red-main);
-      color: #fff;
+      background: var(--green-forest);
+      color: var(--gold-bright);
+    }
+    .btn-restore-defaults {
+      background: #f8dedf;
+      color: var(--red-dark);
+      border: 1.5px solid #e8b3b7;
     }
     .btn-close-modal {
       background: #e6d8be;
@@ -1849,7 +1978,7 @@
           <!-- Empty Pool Fallback (Limited Mode) -->
           <div id="empty-pool-box" class="empty-pool-box">
             <h3>🎅 本輪聖誕獎項已全數抽出！</h3>
-            <p>目前限量獎池（共 5 個獎項）皆已領取完畢，老師可以一鍵補滿獎池開始新一輪抽獎。</p>
+            <p id="empty-pool-desc">目前限量獎池皆已領取完畢，老師可以一鍵補滿獎池，或從右上角控制面板新增禮物數量。</p>
             <button type="button" id="quick-refill-btn" class="refill-btn">✨ 補滿新一輪獎池並抽獎</button>
           </div>
 
@@ -1910,16 +2039,29 @@
         <button type="button" class="t-ctrl-btn danger" id="test-boom-btn">💥 試看 5秒爆炸</button>
       </div>
 
-      <div class="modal-section-title">🎁 獎池模式與剩餘名額</div>
+      <div class="modal-section-title">🎁 禮物名稱與數量設定（即時生效）</div>
       <div class="mode-switch">
-        <button type="button" class="mode-btn" id="mode-limited">📦 限量名額模式（1/1/1/2）</button>
-        <button type="button" class="mode-btn" id="mode-weighted">♾️ 無限加權模式（全班輪抽）</button>
+        <button type="button" class="mode-btn" id="mode-limited">📦 限量名額模式（依剩餘數量）</button>
+        <button type="button" class="mode-btn" id="mode-weighted">♾️ 無限加權模式（依權重輪抽）</button>
+      </div>
+
+      <div class="pool-edit-header">
+        <span>禮物名稱（可直接點擊修改）</span>
+        <span id="pool-qty-col-label">目前剩餘數量</span>
       </div>
 
       <ul class="pool-list" id="pool-list"></ul>
 
+      <button type="button" class="add-prize-btn" id="add-prize-btn">➕ 新增一個禮物項目</button>
+
+      <div class="pool-summary-bar" id="pool-summary-bar">
+        <span id="pool-summary-left">目前獎池合計</span>
+        <span id="pool-summary-right">剩餘 5 / 總計 5 個</span>
+      </div>
+
       <div class="modal-actions">
-        <button type="button" class="modal-action-btn btn-reset-pool" id="reset-pool-btn">🔄 重置並補滿獎池</button>
+        <button type="button" class="modal-action-btn btn-reset-pool" id="reset-pool-btn">🔄 補滿目前名額</button>
+        <button type="button" class="modal-action-btn btn-restore-defaults" id="restore-defaults-btn">↩️ 恢復預設獎項</button>
         <button type="button" class="modal-action-btn btn-close-modal" id="close-modal-btn">完成關閉</button>
       </div>
     </div>
@@ -1933,18 +2075,21 @@
          1. CONFIG & PRIZE POOL STATE
          ===================================================== */
       const CORRECT_PIN = "3469";
-      const STORAGE_KEY = "christmas_sleigh_lottery_v1";
+      const STORAGE_KEY = "christmas_sleigh_lottery_v2";
+      const LEGACY_STORAGE_KEY = "christmas_sleigh_lottery_v1";
       const TIMER_STORAGE_KEY = "christmas_sleigh_timer_v1";
       const TOTAL_TIME_MS = 20 * 60 * 1000; // 20 minutes
       const WARN5_MS = 5 * 60 * 1000;       // 5 minutes
       const WARN3_MS = 3 * 60 * 1000;       // 3 minutes
 
-      const PRIZE_DEFINITIONS = [
+      const TIER_CYCLE = ["tier-grand", "tier-candy", "tier-sticker", "tier-card"];
+
+      const DEFAULT_PRIZES = [
         {
           id: "grand",
           label: "🌟 聖誕特級大獎",
-          emoji: "🌟",
-          count: 1,
+          total: 1,
+          remaining: 1,
           tierClass: "tier-grand",
           badge: "🏆 超級幸運特務！",
           desc: "哇！抽中全場最閃耀的聖誕特級大獎，快舉手歡呼領獎吧！"
@@ -1952,8 +2097,8 @@
         {
           id: "candy",
           label: "🍬 馴鹿能量糖果包",
-          emoji: "🍬",
-          count: 1,
+          total: 1,
+          remaining: 1,
           tierClass: "tier-candy",
           badge: "⚡ 能量滿滿補給！",
           desc: "獲得紅鼻子魯道夫最愛的能量糖果包，補充甜蜜戰鬥力！"
@@ -1961,8 +2106,8 @@
         {
           id: "sticker",
           label: "✨ 聖誕限定貼紙組",
-          emoji: "✨",
-          count: 1,
+          total: 1,
+          remaining: 1,
           tierClass: "tier-sticker",
           badge: "🎨 節慶典藏好禮！",
           desc: "獲得超可愛的聖誕限定貼紙組，把北極的魔法貼在筆記本上吧！"
@@ -1970,15 +2115,27 @@
         {
           id: "blessing",
           label: "🎄 聖誕老人特別祝福卡",
-          emoji: "🎄",
-          count: 2,
+          total: 2,
+          remaining: 2,
           tierClass: "tier-card",
           badge: "💌 來自北極的祝福！",
           desc: "聖誕老人親手寫下滿滿好運與祝福，祝你聖誕快樂、天天開心！"
         }
       ];
 
-      const TOTAL_INITIAL_SLOTS = PRIZE_DEFINITIONS.reduce((sum, p) => sum + p.count, 0);
+      function cloneDefaultPrizes() {
+        return DEFAULT_PRIZES.map(p => ({ ...p }));
+      }
+
+      function extractPrizeEmoji(label) {
+        const trimmed = (label || "").trim();
+        if (!trimmed) return "🎁";
+        try {
+          const match = trimmed.match(/\p{Extended_Pictographic}/u);
+          if (match) return match[0];
+        } catch (_) {}
+        return "🎁";
+      }
 
       let state = loadState();
       let timerState = loadTimerState();
@@ -2025,10 +2182,19 @@
         } catch (_) {}
       }
 
-      function createFreshCounts() {
-        const counts = {};
-        PRIZE_DEFINITIONS.forEach(p => { counts[p.id] = p.count; });
-        return counts;
+      function normalizePrize(p, idx) {
+        const total = Math.max(0, Math.min(999, Math.floor(Number(p.total) || 0)));
+        const rawRem = p.remaining === undefined || p.remaining === null ? total : Number(p.remaining);
+        const remaining = Math.max(0, Math.min(999, Math.floor(Number.isFinite(rawRem) ? rawRem : total)));
+        return {
+          id: typeof p.id === "string" && p.id ? p.id : `prize_${Date.now()}_${idx}`,
+          label: typeof p.label === "string" ? p.label : "🎁 聖誕驚喜小禮",
+          total: Math.max(total, remaining),
+          remaining,
+          tierClass: TIER_CYCLE.includes(p.tierClass) ? p.tierClass : TIER_CYCLE[idx % TIER_CYCLE.length],
+          badge: typeof p.badge === "string" && p.badge ? p.badge : "🎄 恭喜特務獲得！",
+          desc: typeof p.desc === "string" && p.desc ? p.desc : "恭喜抽中這份專屬聖誕好禮，快向老師領獎吧！"
+        };
       }
 
       function loadState() {
@@ -2036,20 +2202,31 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (parsed && parsed.remaining && typeof parsed.mode === "string") {
-              const validRemaining = {};
-              PRIZE_DEFINITIONS.forEach(p => {
-                const v = parsed.remaining[p.id];
-                validRemaining[p.id] = typeof v === "number" && v >= 0 ? v : p.count;
-              });
+            if (parsed && Array.isArray(parsed.prizes)) {
               return {
                 mode: parsed.mode === "weighted" ? "weighted" : "limited",
-                remaining: validRemaining
+                prizes: parsed.prizes.map((p, idx) => normalizePrize(p, idx))
+              };
+            }
+          }
+          // Migrate from v1 if present
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            if (legacy && legacy.remaining) {
+              return {
+                mode: legacy.mode === "weighted" ? "weighted" : "limited",
+                prizes: DEFAULT_PRIZES.map(p => ({
+                  ...p,
+                  remaining: typeof legacy.remaining[p.id] === "number"
+                    ? Math.max(0, legacy.remaining[p.id])
+                    : p.total
+                }))
               };
             }
           }
         } catch (_) {}
-        return { mode: "limited", remaining: createFreshCounts() };
+        return { mode: "limited", prizes: cloneDefaultPrizes() };
       }
 
       function saveState() {
@@ -2059,7 +2236,11 @@
       }
 
       function getRemainingTotal() {
-        return PRIZE_DEFINITIONS.reduce((sum, p) => sum + (state.remaining[p.id] || 0), 0);
+        return state.prizes.reduce((sum, p) => sum + Math.max(0, p.remaining || 0), 0);
+      }
+
+      function getConfiguredTotal() {
+        return state.prizes.reduce((sum, p) => sum + Math.max(0, p.total || 0), 0);
       }
 
       /* =====================================================
@@ -2584,6 +2765,12 @@
       const modeLimitedBtn = document.getElementById("mode-limited");
       const modeWeightedBtn = document.getElementById("mode-weighted");
       const poolList = document.getElementById("pool-list");
+      const addPrizeBtn = document.getElementById("add-prize-btn");
+      const restoreDefaultsBtn = document.getElementById("restore-defaults-btn");
+      const poolQtyColLabel = document.getElementById("pool-qty-col-label");
+      const poolSummaryLeft = document.getElementById("pool-summary-left");
+      const poolSummaryRight = document.getElementById("pool-summary-right");
+      const emptyPoolDesc = document.getElementById("empty-pool-desc");
 
       // Countdown & Explosion DOM
       const countdownIcon = document.getElementById("countdown-icon");
@@ -2900,8 +3087,15 @@
         giftBoxBtn.disabled = false;
         lotterySub.textContent = "太棒了小特務！快來開啟你的專屬聖誕幸運禮物盒吧！";
 
-        if (state.mode === "limited" && getRemainingTotal() <= 0) {
+        const noPrizesAvailable = state.mode === "limited"
+          ? getRemainingTotal() <= 0
+          : getConfiguredTotal() <= 0;
+
+        if (noPrizesAvailable) {
           giftBoxBtn.style.display = "none";
+          emptyPoolDesc.textContent = state.prizes.length === 0
+            ? "目前獎池尚未設定任何禮物，請老師由右上角控制面板新增禮物項目。"
+            : `目前限量獎池（共設定 ${getConfiguredTotal()} 個獎項）皆已領取完畢，老師可一鍵補滿或隨時新增禮物數量。`;
           emptyPoolBox.classList.add("visible");
         } else {
           emptyPoolBox.classList.remove("visible");
@@ -2937,21 +3131,23 @@
       function drawRandomPrize() {
         const pool = [];
         if (state.mode === "limited") {
-          PRIZE_DEFINITIONS.forEach(p => {
-            const qty = state.remaining[p.id] || 0;
+          state.prizes.forEach(p => {
+            const qty = Math.max(0, p.remaining || 0);
             for (let i = 0; i < qty; i++) pool.push(p);
           });
           if (pool.length === 0) return null;
           const chosen = pool[Math.floor(Math.random() * pool.length)];
-          state.remaining[chosen.id] = Math.max(0, state.remaining[chosen.id] - 1);
+          chosen.remaining = Math.max(0, chosen.remaining - 1);
           saveState();
           updatePoolUI();
           return chosen;
         } else {
-          // Weighted random matching 1 : 1 : 1 : 2 ratio
-          PRIZE_DEFINITIONS.forEach(p => {
-            for (let i = 0; i < p.count; i++) pool.push(p);
+          // Weighted random based on each prize's configured total count
+          state.prizes.forEach(p => {
+            const weight = Math.max(0, p.total || 0);
+            for (let i = 0; i < weight; i++) pool.push(p);
           });
+          if (pool.length === 0) return null;
           return pool[Math.floor(Math.random() * pool.length)];
         }
       }
@@ -2959,7 +3155,8 @@
       function openGiftBox() {
         if (timerState.exploded || isOpeningGift || hasDrawnThisTurn) return;
 
-        if (state.mode === "limited" && getRemainingTotal() <= 0) {
+        const hasAny = state.mode === "limited" ? getRemainingTotal() > 0 : getConfiguredTotal() > 0;
+        if (!hasAny) {
           resetLotteryVisuals();
           return;
         }
@@ -2986,53 +3183,194 @@
           giftBoxBtn.style.display = "none";
           giftBoxBtn.classList.remove("opening");
 
-          prizeBadge.textContent = prize.badge;
-          prizeEmoji.textContent = prize.emoji;
-          prizeName.textContent = prize.label;
-          prizeDesc.textContent = prize.desc;
+          const displayLabel = (prize.label || "").trim() || "🎁 聖誕驚喜小禮";
+          prizeBadge.textContent = prize.badge || "🎄 恭喜特務獲得！";
+          prizeEmoji.textContent = extractPrizeEmoji(displayLabel);
+          prizeName.textContent = displayLabel;
+          prizeDesc.textContent = prize.desc || "恭喜抽中這份專屬聖誕好禮，快向老師領獎吧！";
 
-          prizeCard.className = `prize-card ${prize.tierClass} visible`;
+          prizeCard.className = `prize-card ${prize.tierClass || "tier-card"} visible`;
           lotterySub.textContent = "🎊 恭喜獲得專屬聖誕禮物！領完獎記得交給下一位特務喔！";
 
-          playPrizeRevealSound(prize.id === "grand");
-          launchConfetti(prize.id === "grand" ? 200 : 130, 0.45);
+          const isGrandPrize = prize.id === "grand" || prize.tierClass === "tier-grand";
+          playPrizeRevealSound(isGrandPrize);
+          launchConfetti(isGrandPrize ? 200 : 130, 0.45);
         }, 1150);
       }
 
       /* =====================================================
-         7. TEACHER PANEL & POOL DISPLAY
+         7. TEACHER PANEL & DYNAMIC PRIZE EDITOR
          ===================================================== */
-      function updatePoolUI() {
+      function updatePoolSummaryOnly() {
+        const remTotal = getRemainingTotal();
+        const cfgTotal = getConfiguredTotal();
+
         if (state.mode === "weighted") {
-          poolBadge.textContent = "無限輪抽";
+          poolBadge.textContent = `無限輪抽 (${state.prizes.length}種)`;
+          poolQtyColLabel.textContent = "抽中權重份數";
+          poolSummaryLeft.textContent = `共 ${state.prizes.length} 種禮物`;
+          poolSummaryRight.textContent = `權重合計 ${cfgTotal} 份`;
         } else {
-          poolBadge.textContent = `剩餘 ${getRemainingTotal()}/${TOTAL_INITIAL_SLOTS}`;
+          poolBadge.textContent = `剩餘 ${remTotal}/${cfgTotal}`;
+          poolQtyColLabel.textContent = "目前剩餘數量";
+          poolSummaryLeft.textContent = `共 ${state.prizes.length} 種禮物`;
+          poolSummaryRight.textContent = `剩餘 ${remTotal} / 設定總計 ${cfgTotal} 個`;
         }
 
         modeLimitedBtn.classList.toggle("active", state.mode === "limited");
         modeWeightedBtn.classList.toggle("active", state.mode === "weighted");
 
+        if (currentScreen === "lottery" && !hasDrawnThisTurn && !isOpeningGift) {
+          resetLotteryVisuals();
+        }
+      }
+
+      function updatePoolUI(focusPrizeId = null) {
+        updatePoolSummaryOnly();
         poolList.innerHTML = "";
-        PRIZE_DEFINITIONS.forEach(p => {
+
+        if (state.prizes.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "pool-empty-hint";
+          emptyLi.textContent = "目前沒有任何禮物，請點擊下方「➕ 新增一個禮物項目」加入禮物！";
+          poolList.appendChild(emptyLi);
+          return;
+        }
+
+        state.prizes.forEach((p, idx) => {
           const li = document.createElement("li");
           li.className = "pool-item";
-          const rem = state.remaining[p.id] || 0;
-          const badgeText = state.mode === "weighted"
-            ? `權重 ${p.count} 位`
-            : `剩餘 ${rem} / ${p.count} 位`;
-          const zeroClass = state.mode === "limited" && rem === 0 ? "zero" : "";
-          li.innerHTML = `<span>${p.label}</span><span class="pool-count ${zeroClass}">${badgeText}</span>`;
+
+          // Editable prize name input
+          const nameInput = document.createElement("input");
+          nameInput.type = "text";
+          nameInput.className = "prize-name-input";
+          nameInput.value = p.label;
+          nameInput.placeholder = "輸入禮物名稱（可加 Emoji）";
+          nameInput.setAttribute("aria-label", `第 ${idx + 1} 項禮物名稱`);
+          nameInput.addEventListener("input", (e) => {
+            p.label = e.target.value;
+            saveState();
+          });
+
+          // Quantity stepper (- [num] +)
+          const stepper = document.createElement("div");
+          stepper.className = "qty-stepper";
+
+          const minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "qty-btn";
+          minusBtn.textContent = "−";
+          minusBtn.setAttribute("aria-label", "減少數量");
+
+          const qtyInput = document.createElement("input");
+          qtyInput.type = "number";
+          qtyInput.className = "qty-input";
+          qtyInput.min = "0";
+          qtyInput.max = "999";
+          qtyInput.value = state.mode === "weighted" ? p.total : p.remaining;
+          qtyInput.setAttribute("aria-label", "禮物數量");
+
+          const plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "qty-btn";
+          plusBtn.textContent = "+";
+          plusBtn.setAttribute("aria-label", "增加數量");
+
+          function applyQtyChange(newVal) {
+            const clamped = Math.max(0, Math.min(999, Math.floor(Number(newVal) || 0)));
+            if (state.mode === "weighted") {
+              p.total = clamped;
+              if (p.remaining > clamped) p.remaining = clamped;
+            } else {
+              const diff = clamped - p.remaining;
+              p.remaining = clamped;
+              p.total = Math.max(clamped, Math.max(0, p.total + diff));
+            }
+            qtyInput.value = clamped;
+            saveState();
+            updatePoolSummaryOnly();
+          }
+
+          minusBtn.addEventListener("click", () => {
+            const cur = state.mode === "weighted" ? p.total : p.remaining;
+            applyQtyChange(cur - 1);
+            playKeyClick(-1);
+          });
+          plusBtn.addEventListener("click", () => {
+            const cur = state.mode === "weighted" ? p.total : p.remaining;
+            applyQtyChange(cur + 1);
+            playKeyClick(2);
+          });
+          qtyInput.addEventListener("input", () => {
+            if (qtyInput.value === "") return;
+            applyQtyChange(qtyInput.value);
+          });
+          qtyInput.addEventListener("blur", () => {
+            applyQtyChange(qtyInput.value);
+          });
+
+          stepper.appendChild(minusBtn);
+          stepper.appendChild(qtyInput);
+          stepper.appendChild(plusBtn);
+
+          // Delete button
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "delete-prize-btn";
+          delBtn.textContent = "🗑️";
+          delBtn.title = "刪除此獎項";
+          delBtn.setAttribute("aria-label", "刪除此獎項");
+          delBtn.addEventListener("click", () => {
+            state.prizes = state.prizes.filter(item => item.id !== p.id);
+            saveState();
+            updatePoolUI();
+            playKeyClick(-3);
+          });
+
+          li.appendChild(nameInput);
+          li.appendChild(stepper);
+          li.appendChild(delBtn);
           poolList.appendChild(li);
+
+          if (focusPrizeId && p.id === focusPrizeId) {
+            setTimeout(() => {
+              nameInput.focus();
+              nameInput.select();
+            }, 30);
+          }
         });
       }
 
+      function addNewPrize() {
+        const newId = `custom_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        const tierClass = TIER_CYCLE[state.prizes.length % TIER_CYCLE.length];
+        state.prizes.push({
+          id: newId,
+          label: "🎁 聖誕驚喜小禮",
+          total: 1,
+          remaining: 1,
+          tierClass,
+          badge: "🎄 恭喜特務獲得！",
+          desc: "恭喜抽中這份專屬聖誕好禮，快向老師領獎吧！"
+        });
+        saveState();
+        updatePoolUI(newId);
+        playKeyClick(4);
+      }
+
       function refillPool() {
-        state.remaining = createFreshCounts();
+        state.prizes.forEach(p => {
+          p.remaining = Math.max(0, p.total || 0);
+        });
         saveState();
         updatePoolUI();
-        if (currentScreen === "lottery" && !hasDrawnThisTurn) {
-          resetLotteryVisuals();
-        }
+      }
+
+      function restoreDefaultPrizes() {
+        state.prizes = cloneDefaultPrizes();
+        saveState();
+        updatePoolUI();
       }
 
       /* =====================================================
@@ -3184,9 +3522,16 @@
         if (currentScreen === "lottery" && !hasDrawnThisTurn) resetLotteryVisuals();
       });
 
+      addPrizeBtn.addEventListener("click", addNewPrize);
+
       resetPoolBtn.addEventListener("click", () => {
         refillPool();
         playKeyClick(6);
+      });
+
+      restoreDefaultsBtn.addEventListener("click", () => {
+        restoreDefaultPrizes();
+        playKeyClick(5);
       });
 
       // Initial Setup
