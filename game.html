@@ -93,7 +93,7 @@
       z-index: 5;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 14px 48px;
+      padding: 12px 14px 24px;
     }
 
     /* Top HUD Bar */
@@ -1640,24 +1640,22 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Watermark */
+    /* Watermark (static at page bottom-right, never overlaps scrolling content) */
     .maker-watermark {
-      position: fixed;
-      right: 14px;
-      bottom: 10px;
-      z-index: 45;
-      pointer-events: none;
+      margin-top: 16px;
+      text-align: right;
       user-select: none;
+    }
+    .maker-watermark span {
+      display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.5px;
-      color: rgba(255, 250, 240, 0.74);
-      background: rgba(7, 25, 21, 0.45);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      color: rgba(255, 250, 240, 0.76);
+      background: rgba(7, 25, 21, 0.48);
       border: 1px solid rgba(255, 224, 125, 0.24);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 12px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
@@ -2422,6 +2420,8 @@
         </div>
       </div>
     </section>
+
+    <footer class="maker-watermark" aria-hidden="true"><span>made by 佳蓁老師</span></footer>
   </div>
 
   <!-- ==================== MODAL: HINT / 特務解碼錦囊 ==================== -->
@@ -2457,7 +2457,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <div class="maker-watermark" aria-hidden="true">made by 佳蓁老師</div>
 
   <script>
     /* ================================================================
