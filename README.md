@@ -4,7 +4,8 @@
 
 ## 🌐 線上正式遊玩網址
 
-👉 **立即開啟網站**：https://ajenny867523.github.io/christmas/
+👉 **講台密碼鎖與抽獎網頁**：https://ajenny867523.github.io/christmas/
+🎮 **六年級四關互動解謎遊戲（手機／平板／電腦）**：https://ajenny867523.github.io/christmas/game.html
 
 ## 📄 教學簡報（最終版 PDF）
 
