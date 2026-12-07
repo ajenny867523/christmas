@@ -1932,6 +1932,26 @@
         font-size: 0.82rem;
       }
     }
+
+    .maker-watermark {
+      position: fixed;
+      right: 14px;
+      bottom: 12px;
+      z-index: 45;
+      pointer-events: none;
+      user-select: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: rgba(255, 250, 240, 0.78);
+      background: rgba(7, 25, 19, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 224, 125, 0.26);
+      border-radius: 999px;
+      padding: 4px 11px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -4297,5 +4317,6 @@
       });
     })();
   </script>
+  <div class="maker-watermark" aria-hidden="true">made by 佳蓁老師</div>
 </body>
 </html>
