@@ -1346,45 +1346,93 @@
       100% { left: calc(100% + 70px); transform: translateY(6px) rotate(-2deg); }
     }
 
-    .gift-stage {
-      margin: 16px auto 20px;
-      padding: 20px 16px;
+    .star-rule-box {
+      max-width: 880px;
+      margin: 0 auto 22px;
+      background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f4b400;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(244, 180, 0, 0.14);
+    }
+    .star-rule-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #78350f;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .star-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .star-tier {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #451a03;
+    }
+    .star-tier strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+      color: #92400e;
+    }
+    .star-rule-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .podium-cta-card {
+      margin: 16px auto 18px;
+      padding: 18px 16px;
       border-radius: 20px;
-      background: #fff;
+      background: linear-gradient(160deg, #fffdf5 0%, #fef3c7 100%);
       border: 2.5px solid #f4b400;
       box-shadow: var(--shadow-sm);
+      text-align: left;
     }
-    .gift-box-btn {
-      font-size: 4.5rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: inline-block;
-      transition: transform 0.2s ease;
-      animation: giftWiggle 1.8s ease-in-out infinite;
-    }
-    .gift-box-btn:hover { transform: scale(1.12); }
-    .gift-box-btn:disabled { opacity: 1; cursor: default; }
-    @keyframes giftWiggle {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      15% { transform: rotate(-8deg) scale(1.06); }
-      30% { transform: rotate(8deg) scale(1.06); }
-      45% { transform: rotate(-5deg) scale(1.03); }
-      60% { transform: rotate(0deg) scale(1); }
-    }
-    .prize-result {
-      display: none;
-      margin-top: 12px;
-      padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fef3c7, #fde68a);
-      border: 2px solid #f59e0b;
-      color: #78350f;
-      font-size: 1.25rem;
+    .podium-cta-head {
+      text-align: center;
+      font-size: 1.18rem;
       font-weight: 900;
-      animation: popDigit 0.5s ease;
+      color: #9a3412;
+      margin-bottom: 10px;
     }
-    .prize-result.show { display: block; }
+    .podium-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #292524;
+    }
+    .podium-steps li {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .podium-privacy-tip {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #14532d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: center;
+    }
 
     .cert-card {
       background: linear-gradient(155deg, #133c2d, #0b261d);
@@ -1395,6 +1443,33 @@
       margin-bottom: 18px;
       text-align: center;
     }
+    .cert-rank-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(244, 180, 0, 0.22);
+      border: 1.5px solid #ffe07d;
+      color: #ffe07d;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .cert-levels-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+    }
+    .cert-lv-chip {
+      background: rgba(110, 231, 183, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      color: #d1fae5;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
     .cert-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1404,10 +1479,36 @@
     .cert-stat {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
     }
     .cert-stat-label { font-size: 0.74rem; color: #a7f3d0; }
-    .cert-stat-val { font-family: "Fredoka", "Noto Sans TC", sans-serif; font-size: 1.12rem; font-weight: 700; color: #ffe07d; }
+    .cert-stat-val {
+      font-family: "Fredoka", "Noto Sans TC", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffe07d;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eye-toggle-btn {
+      border: 1px solid rgba(255, 224, 125, 0.55);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf0;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      line-height: 1.3;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .eye-toggle-btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .eye-toggle-btn:active { transform: scale(0.93); }
 
     /* ========== MODALS (Hint & Scratchpad) ========== */
     .modal-backdrop {
@@ -1591,7 +1692,7 @@
 
         <div class="story-box">
           <p><strong>🎅 緊急狀況：</strong>距離聖誕夜出發只剩最後 30 分鐘，調皮的小精靈在整理雪橇時，不小心啟動了<strong>「極光防盜系統」</strong>，導致雪橇引擎全面鎖死，全球小朋友的聖誕禮物也被鎖起來了！</p>
-          <p><strong>🧭 你的任務：</strong>請各位六年級「北極特務」依序破解四個關卡，每過一關就能獲得 1 位安全密碼。集滿 4 個密碼解鎖雪橇，就能幫聖誕老人順利起飛並開啟<strong>聖誕幸運禮物盒</strong>！</p>
+          <p><strong>🧭 你的任務：</strong>請各位六年級「北極特務」依序破解四個關卡，每過一關就能獲得 1 位安全密碼。集滿 4 個密碼並解鎖雪橇後，帶著<strong>通關證明畫面</strong>到講台找老師驗證，即可在講台電腦抽聖誕禮物！</p>
         </div>
 
         <div class="roadmap-grid">
@@ -1623,6 +1724,25 @@
               <p>透視 3D 積木塔，計算體積並找出質數塔</p>
             </div>
           </div>
+        </div>
+
+        <div class="star-rule-box">
+          <div class="star-rule-title">⭐ 特務解題星等與抽獎順序規則（重要！）</div>
+          <div class="star-rule-grid">
+            <div class="star-tier">
+              <strong>⭐⭐⭐ 金牌特務（優先抽獎）</strong>
+              完全不開「💡 錦囊」（0 次）獨立破解 → <b>第一順位先抽！</b>
+            </div>
+            <div class="star-tier">
+              <strong>⭐⭐☆ 銀牌特務（第二順位）</strong>
+              開啟「💡 錦囊」提示 1～2 次 → <b>第二順位抽獎</b>
+            </div>
+            <div class="star-tier">
+              <strong>⭐☆☆ 銅牌特務（第三順位）</strong>
+              開啟「💡 錦囊」提示 3 次以上 → <b>第三順位抽獎</b>
+            </div>
+          </div>
+          <div class="star-rule-note">✏️ 小提醒：使用右上角「草稿紙」列算式完全不會扣星，請放心使用！</div>
         </div>
 
         <div class="agent-setup">
@@ -2201,36 +2321,52 @@
           <p style="font-size:0.82rem; color:var(--ink-muted);">（電腦也可以直接用鍵盤輸入數字＋按 Enter 喔！）</p>
         </div>
 
-        <!-- Victory & Gift Draw Panel -->
+        <!-- Victory & Go-to-Teacher Verification Panel -->
         <div class="victory-panel" id="victoryPanel">
           <div class="sleigh-sky">
             <div class="flying-sleigh">🦌🦌🛷🎅✨</div>
           </div>
 
           <h2 style="font-size:clamp(1.45rem,4vw,2rem); color:#b91c1c; font-weight:900; margin-bottom:6px;">
-            🎉 救援成功！北極雪橇已順利起飛！
+            🎉 恭喜解鎖成功！北極雪橇已順利起飛！
           </h2>
           <p style="font-weight:700; color:#143d2d; margin-bottom:14px;" id="victorySubtitle">
-            太棒了！你成功破解四大數學關卡，拯救了全世界的聖誕夜！
+            太棒了！你成功破解四大數學關卡，可以到講台找老師抽獎囉！
           </p>
 
-          <!-- Interactive Lucky Gift Box -->
-          <div class="gift-stage">
-            <div style="font-weight:900; font-size:1.05rem; color:#143d2d; margin-bottom:6px;">🎁 聖誕老人的幸運謝禮</div>
-            <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:10px;" id="giftPromptText">點擊下方發光禮物盒，抽出你的聖誕特務獎勵！</p>
-            <button class="gift-box-btn" id="giftBoxBtn" onclick="openLuckyGift()" aria-label="開啟聖誕幸運禮物盒">🎁</button>
-            <div class="prize-result" id="prizeResult"></div>
+          <!-- Podium Lottery Instructions -->
+          <div class="podium-cta-card">
+            <div class="podium-cta-head">🎁 可以去找老師驗證抽獎囉！</div>
+            <ul class="podium-steps">
+              <li>✅ <strong>步驟 1：</strong>帶著手機／平板的「北極特務通關證明卡」到講台前排隊給老師檢查。</li>
+              <li>⭐ <strong>步驟 2：</strong>老師會依特務星等（<strong>3 顆星 → 2 顆星 → 1 顆星</strong>）安排抽獎順序，讓你親自到講台大螢幕輸入密碼抽聖誕禮物！</li>
+            </ul>
+            <div class="podium-privacy-tip">
+              🛡️ 防偷看保護已啟動：通關密碼已自動遮罩為 <strong>••••</strong>，排隊不怕被後方同學看到！輪到你時若忘記密碼，再點下方 👁️ 偷看一眼。
+            </div>
           </div>
 
           <!-- Agent Certificate -->
           <div class="cert-card">
             <div style="font-size:0.84rem; color:#ffe07d; font-weight:800; letter-spacing:1px;">NORTH POLE SECRET AGENT CERTIFICATE</div>
-            <div style="font-size:1.35rem; font-weight:900; margin:4px 0;" id="certAgentName">北極特務</div>
-            <div style="font-size:1.5rem; letter-spacing:4px;" id="certStars">⭐⭐⭐</div>
+            <div style="font-size:1.38rem; font-weight:900; margin:4px 0 2px;" id="certAgentName">北極特務</div>
+            <div style="font-size:1.6rem; letter-spacing:4px;" id="certStars">⭐⭐⭐</div>
+            <div class="cert-rank-badge" id="certRankBadge">🥇 金牌特務｜第一順位抽獎</div>
+
+            <div class="cert-levels-row">
+              <span class="cert-lv-chip">✅ 第 1 關</span>
+              <span class="cert-lv-chip">✅ 第 2 關</span>
+              <span class="cert-lv-chip">✅ 第 3 關</span>
+              <span class="cert-lv-chip">✅ 第 4 關</span>
+            </div>
+
             <div class="cert-stats">
               <div class="cert-stat">
-                <div class="cert-stat-label">通關密碼</div>
-                <div class="cert-stat-val">3469</div>
+                <div class="cert-stat-label">通關密碼（防偷看）</div>
+                <div class="cert-stat-val">
+                  <span id="certCodeText">••••</span>
+                  <button type="button" class="eye-toggle-btn" id="certEyeBtn" onclick="togglePasswordReveal()" title="顯示／隱藏密碼" aria-label="顯示或隱藏密碼">👁️</button>
+                </div>
               </div>
               <div class="cert-stat">
                 <div class="cert-stat-label">通關時間</div>
@@ -2307,8 +2443,7 @@
         l4q1: false, l4q2: false, l4q3: false
       },
       clearedLevels: { 1: false, 2: false, 3: false, 4: false },
-      unlockedSleigh: false,
-      drawnPrize: null
+      unlockedSleigh: false
     });
 
     let state = loadState();
@@ -2320,6 +2455,7 @@
     let bellMinute = 0;
     let explodedTowers = false;
     let keypadValue = '';
+    let passwordRevealed = false;
 
     function loadState() {
       try {
@@ -2466,11 +2602,11 @@
     }
 
     function syncNavAndVault() {
-      // Vault digits
+      // Vault digits (auto-masked with • once sleigh is unlocked to prevent peeking in line!)
       for (let i = 1; i <= 4; i++) {
         const slot = document.getElementById('vault' + (i - 1));
         if (state.clearedLevels[i]) {
-          slot.textContent = CODES[i];
+          slot.textContent = (state.unlockedSleigh && !passwordRevealed) ? '•' : CODES[i];
           slot.classList.add('unlocked');
         } else {
           slot.textContent = '?';
@@ -3255,16 +3391,8 @@
     }
 
     /* ================================================================
-       FINAL KEYPAD, SLEIGH UNLOCK & LUCKY GIFT BOX
+       FINAL KEYPAD, SLEIGH UNLOCK & AGENT CERTIFICATE
     ================================================================ */
-    const PRIZES = [
-      '🌟 聖誕特級大獎（神秘小禮物）',
-      '🍬 馴鹿能量糖果包',
-      '🎟️ 班級榮譽加分券',
-      '✨ 聖誕限定貼紙組',
-      '🎄 聖誕老人特別祝福卡'
-    ];
-
     function renderKeypad() {
       for (let i = 0; i < 4; i++) {
         const slot = document.getElementById('kp' + i);
@@ -3294,6 +3422,7 @@
       const fb = document.getElementById('fb-final');
       if (keypadValue === '3469') {
         state.unlockedSleigh = true;
+        passwordRevealed = false;
         saveState();
         sfx.fanfare();
         burstConfetti(140);
@@ -3307,44 +3436,44 @@
       }
     }
 
+    function getStarRank(hints) {
+      if (hints === 0) return { stars: '⭐⭐⭐', badge: '🥇 金牌特務｜第一順位抽獎（3 顆星優先）' };
+      if (hints <= 2) return { stars: '⭐⭐☆', badge: '🥈 銀牌特務｜第二順位抽獎' };
+      return { stars: '⭐☆☆', badge: '🥉 銅牌特務｜第三順位抽獎' };
+    }
+
+    function syncPasswordMaskUI() {
+      const codeEl = document.getElementById('certCodeText');
+      const eyeBtn = document.getElementById('certEyeBtn');
+      if (codeEl) codeEl.textContent = passwordRevealed ? '3469' : '••••';
+      if (eyeBtn) {
+        eyeBtn.textContent = passwordRevealed ? '🙈' : '👁️';
+        eyeBtn.title = passwordRevealed ? '隱藏密碼' : '顯示密碼';
+      }
+      syncNavAndVault();
+    }
+
+    function togglePasswordReveal() {
+      sfx.click();
+      passwordRevealed = !passwordRevealed;
+      syncPasswordMaskUI();
+    }
+
     function showVictoryState() {
       document.getElementById('finalLockPanel').style.display = 'none';
       const vp = document.getElementById('victoryPanel');
       vp.classList.add('show');
 
       const name = state.agentName || '北極特務';
+      const rank = getStarRank(state.hintsOpened);
       document.getElementById('certAgentName').textContent = `🏅 ${name}`;
       document.getElementById('certTime').textContent = formatTime(state.elapsedSec);
       document.getElementById('certHints').textContent = `${state.hintsOpened} 次`;
-      const stars = state.hintsOpened === 0 ? '⭐⭐⭐' : state.hintsOpened <= 2 ? '⭐⭐☆' : '⭐☆☆';
-      document.getElementById('certStars').textContent = stars;
-      document.getElementById('victorySubtitle').textContent = `${name} 太厲害了！你成功破解四大數學關卡，拯救了全世界的聖誕夜！`;
+      document.getElementById('certStars').textContent = rank.stars;
+      document.getElementById('certRankBadge').textContent = rank.badge;
+      document.getElementById('victorySubtitle').textContent = `${name} 太厲害了！四關全部破解完成，快帶著這個畫面到講台找老師抽獎吧！`;
 
-      if (state.drawnPrize) {
-        revealPrizeUI(state.drawnPrize);
-      }
-      syncNavAndVault();
-    }
-
-    function openLuckyGift() {
-      if (state.drawnPrize) return;
-      const prize = PRIZES[Math.floor(Math.random() * PRIZES.length)];
-      state.drawnPrize = prize;
-      saveState();
-      sfx.fanfare();
-      burstConfetti(120);
-      revealPrizeUI(prize);
-    }
-
-    function revealPrizeUI(prize) {
-      const btn = document.getElementById('giftBoxBtn');
-      btn.textContent = '🎊';
-      btn.style.animation = 'none';
-      btn.disabled = true;
-      document.getElementById('giftPromptText').textContent = '恭喜你獲得聖誕老人的特別獎勵：';
-      const res = document.getElementById('prizeResult');
-      res.textContent = prize;
-      res.classList.add('show');
+      syncPasswordMaskUI();
     }
 
     // Keyboard support on Final Lock screen
@@ -3447,8 +3576,10 @@
         const m = state.currentScreen.match(/^lv(\d)$/);
         lv = m ? Number(m[1]) : 1;
       }
-      state.hintsOpened++;
-      saveState();
+      if (state.started && state.currentScreen !== 'intro' && !state.unlockedSleigh) {
+        state.hintsOpened++;
+        saveState();
+      }
 
       const data = HINTS[lv] || HINTS[1];
       document.getElementById('hintModalTitle').textContent = data.title;
@@ -3457,7 +3588,11 @@
           <h4>${b.h}</h4>
           <ul>${b.items.map(it => `<li>${it}</li>`).join('')}</ul>
         </div>
-      `).join('');
+      `).join('') + `
+        <div style="font-size:0.82rem; font-weight:700; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:8px 11px;">
+          ⭐ 星等規則提醒：目前累計使用錦囊 <strong>${state.hintsOpened} 次</strong>（0 次＝⭐⭐⭐ 優先抽獎｜1～2 次＝⭐⭐☆｜3 次以上＝⭐☆☆）
+        </div>
+      `;
       document.getElementById('hintModal').classList.add('open');
     }
 
